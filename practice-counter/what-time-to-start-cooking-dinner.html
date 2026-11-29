@@ -20,12 +20,12 @@ function refresh(){
   const [h,m]=t.split(':').map(Number), [prep,cook,finish]=values;
   const {start,events}=schedule(h*60+m,prep,cook,finish);
   document.getElementById('start').textContent=clock(start);
-  document.getElementById('break').textContent=(prep+finish)+' active minutes Â· '+(cook?cook+' hands-off minutes':'no hands-off interval');
+  document.getElementById('break').textContent=(prep+finish)+' active minutes · '+(cook?cook+' hands-off minutes':'no hands-off interval');
   planList.replaceChildren(...events.map(([at,label,duration])=>{
     const li=document.createElement('li'),b=document.createElement('b'),span=document.createElement('span');
-    b.textContent=clock(at);span.textContent=label+(duration?' Â· '+duration+' min':'');li.append(b,span);return li;
+    b.textContent=clock(at);span.textContent=label+(duration?' · '+duration+' min':'');li.append(b,span);return li;
   }));
-  lastText=events.map(([at,label])=>clock(at)+' â€” '+label).join('\n');
+  lastText=events.map(([at,label])=>clock(at)+' — '+label).join('\n');
 }
 form.addEventListener('input',refresh);
 form.addEventListener('submit',e=>e.preventDefault());
