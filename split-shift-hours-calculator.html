@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#152d40">
+<title>Split Shift Hours Calculator With Unpaid Breaks | EarnCheck</title>
+<meta name="description" content="Add two to four work periods, subtract unpaid breaks, and see paid hours in hours and minutes or decimal time. Handles overnight shifts and copies a timesheet line.">
+<link rel="canonical" href="https://youneedthisapp.github.io/split-shift-hours-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Split shift hours calculator">
+<meta property="og:description" content="Lunch service, dinner service, one timesheet. Count paid hours, see the gap between shifts, and copy the breakdown.">
+<meta property="og:url" content="https://youneedthisapp.github.io/split-shift-hours-calculator.html">
+<meta property="og:image" content="https://headless-uctqvzsgvot-simpletonfacts-140e.wix-site-host.com/split-shift-hours-calculator.png">
+<meta property="og:image:alt" content="Split shift hours calculator from Honest Little Apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Split shift hours calculator">
+<meta name="twitter:description" content="Calculate hours across work periods, overnight shifts and unpaid breaks. Copy one line for your timesheet.">
+<meta name="twitter:image" content="https://headless-uctqvzsgvot-simpletonfacts-140e.wix-site-host.com/split-shift-hours-calculator.png">
+<meta name="apple-itunes-app" content="app-id=6798048163, affiliate-data=pt=129123876&amp;ct=split-shift-hours&amp;mt=8">
+<style>
+:root{color-scheme:light;--ink:#152d40;--muted:#475d69;--line:#cbd5da;--paper:#fff;--canvas:#eaf0f2;--mint:#9de5b9;--blue:#d6e7f0;--accent:#00523e;font:100%/1.5 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink)}
+a{color:inherit;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+button,a,input,select,textarea{touch-action:manipulation}
+:focus-visible{outline:3px solid #087cbb;outline-offset:3px}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+header{background:var(--ink);color:white;border-bottom:4px solid var(--mint)}
+nav,main,footer{width:min(1100px,calc(100% - 40px));margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;font-size:.94rem}
+.brand{font-weight:750;display:inline-flex;align-items:center;gap:.55rem;text-decoration:none}
+.mark{width:1.65rem;height:1.65rem;display:inline-grid;place-items:center;background:var(--mint);color:var(--ink);border-radius:6px;font-size:1.2rem;line-height:1}
+main{padding:2.1rem 0 1.2rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.4rem,5.8vw,4.6rem);line-height:1.03;letter-spacing:-.063em;max-width:16ch}
+.intro{margin-top:.8rem;color:var(--muted);font-size:1.09rem;max-width:56ch}
+.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.92fr);gap:20px;align-items:start;margin:1.65rem 0}
+.panel,.receipt,.explain{background:var(--paper);border:1px solid var(--line);border-radius:13px}
+.panel,.receipt,.explain{padding:clamp(16px,2.7vw,29px)}
+.panel h2,.receipt h2,.explain h2{font-size:1.35rem;letter-spacing:-.035em;line-height:1.2}
+.hint,.muted{color:var(--muted);font-size:.93rem}
+.hint{margin:.42rem 0 1.15rem}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+button{background:white;border:1px solid #9faeb7;border-radius:7px;padding:.47rem .78rem;font-weight:650}
+button:hover:not(:disabled){border-color:var(--ink);background:#edf5f7}
+.examples button{font-size:.88rem;min-height:36px}
+.period{border:0;border-top:1px solid var(--line);margin:0;padding:10px 0 16px;min-width:0}
+.period legend{padding:0 .55rem 0 0;font-weight:750;font-size:.91rem}
+.fields{display:grid;grid-template-columns:1fr 1fr .83fr;gap:10px}
+label{display:block;font-weight:600;font-size:.84rem;color:var(--muted)}
+input,select{width:100%;min-width:0;min-height:42px;margin-top:4px;background:#f8fafb;border:1px solid #acbbc3;border-radius:6px;padding:.42rem .5rem;font-size:1rem;font-variant-numeric:tabular-nums}
+.day{font-size:.85rem;min-height:36px;background:white}
+.day-label{font-size:.78rem;margin-top:5px}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;margin:.15rem 0 1.05rem}
+.ratebox{border-top:1px solid var(--line);padding-top:1rem;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.65fr);gap:10px}
+.receipt{position:relative;overflow:hidden;border:1px solid #aabac3;background:linear-gradient(125deg,#fff 60%,#f5faf8);box-shadow:0 7px 24px #1938460c}
+.receipt:before{content:"";display:block;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 7px,transparent 7px 10px);height:5px;width:64px;margin-bottom:18px}
+.paytime{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin-top:.45rem}
+.total{font:750 clamp(3.2rem,6vw,5rem)/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.decimal{border-radius:20px;background:var(--mint);padding:.25rem .65rem;font-size:.91rem;font-weight:700;color:#133e2b}
+.tline{margin:1.5rem 0 .95rem}
+.bar{height:25px;display:flex;border-radius:5px;overflow:hidden;background:#d9e3e8}
+.seg{background:var(--ink);min-width:0}
+.gap{background:repeating-linear-gradient(135deg,#edf2f4 0 4px,#c8d6dc 4px 6px)}
+.ends,.key{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums;margin-top:4px}
+.key{justify-content:flex-start;align-items:center;gap:12px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:4px}
+.key i{width:11px;height:11px;display:inline-block;border-radius:2px}
+dl{margin:1rem 0}
+dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #d4dee2;padding:.52rem 0}
+dt{color:var(--muted)}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.primary{background:var(--ink);color:white;border-color:var(--ink);width:100%}
+.primary:hover:not(:disabled){background:#234b60;color:white}
+.status{font-size:.88rem;color:var(--accent);margin-top:.35rem;min-height:1.3em}
+.error{color:#902512;background:#fff0e9;border:1px solid #ebbaa8;padding:.65rem;border-radius:6px;margin:.9rem 0}
+.handoff{border-top:2px dashed #c5d1d6;padding-top:1.1rem;margin-top:.8rem}
+.handoff p{margin:.3rem 0 .55rem;color:var(--muted)}
+.handoff a{color:var(--accent);font-weight:700}
+textarea{width:100%;font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:6px}
+.explain p{margin:.5rem 0;max-width:78ch;color:var(--muted)}
+.explain h3{margin:.95rem 0 .1rem;font-size:1.06rem}
+footer{padding:0 0 2.1rem;color:var(--muted);font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:780px){.desk{grid-template-columns:1fr}.receipt{box-shadow:none}main{padding-top:1.55rem}}
+@media(max-width:450px){nav,main,footer{width:calc(100% - 24px)}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.break-field{grid-column:1/-1;display:flex;align-items:center;gap:8px}.break-field input{width:5.6rem;margin:0}.desk{gap:13px}.paytime{gap:.45rem}input[type=time]{padding-inline:3px}.examples{gap:5px}.ratebox{grid-template-columns:1.3fr .75fr}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Split Shift Hours Calculator","url":"https://youneedthisapp.github.io/split-shift-hours-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<header><nav aria-label="Studio"><a class="brand" href="https://youneedthisapp.github.io/"><span class="mark" aria-hidden="true">✓</span>Honest Little Apps</a><a href="#method">How it works</a></nav></header>
+<main>
+<h1>Split shift hours calculator</h1>
+<p class="intro">Worked lunch and dinner with a gap in between? Add up your paid hours and copy one line for your timesheet.</p>
+<div class="desk">
+<section class="panel" aria-labelledby="entry"><h2 id="entry">Your work periods</h2>
+<p class="hint">Enter each period in time order. Select Day 2 for any punch after midnight. Enter only unpaid breaks taken within that period.</p>
+<div class="examples" aria-label="Load an example"><button type="button" id="meal">Lunch + dinner example</button><button type="button" id="night">Overnight example</button></div>
+<div id="periods"></div>
+<div class="row-actions"><button id="add" type="button">Add period</button><button id="remove" type="button">Remove last period</button></div>
+<div class="ratebox"><label>Hourly rate (optional)<input type="number" inputmode="decimal" min="0" step=".01" id="rate" placeholder="e.g. 20.00"></label><label>Currency<select id="currency"><option>USD</option><option>CAD</option><option>GBP</option><option>EUR</option><option>AUD</option></select></label></div>
+</section>
+<section class="receipt" aria-labelledby="paid-title"><h2 id="paid-title">Paid hours</h2>
+<p role="status" aria-atomic="true" id="summary" class="paytime"><strong id="total" class="total">8:30</strong><span id="decimal" class="decimal">8.50 decimal hours</span></p>
+<p id="error" class="error" aria-live="polite" hidden></p>
+<div id="detail">
+<div class="tline"><div id="bar" class="bar" role="img" aria-label="Work periods separated by time off"></div><div class="ends"><span id="first"></span><span id="last"></span></div><div class="key"><span><i class="seg"></i>Clocked in</span><span><i class="gap"></i>Off between periods</span></div></div>
+<dl><div><dt>Span, first in to last out</dt><dd id="span"></dd></div><div><dt>Time between periods</dt><dd id="gap"></dd></div><div><dt>Unpaid breaks within periods</dt><dd id="breaks"></dd></div><div id="moneyrow" hidden><dt>Estimated base pay</dt><dd id="money"></dd></div></dl>
+</div>
+<button id="copy" class="primary" type="button">Copy timesheet line</button>
+<p class="status" id="copystatus" role="status"></p><label id="manual-wrap" hidden>Timesheet line<textarea id="manual" rows="4" readonly></textarea></label>
+<div class="handoff"><strong>Checking a whole pay period?</strong><p>EarnCheck keeps your shifts on your iPhone and compares recorded hours and gross earnings with your pay statement.</p><a href="https://apps.apple.com/us/app/earncheck-shift-pay-tracker/id6798048163?pt=129123876&amp;ct=split-shift-hours&amp;mt=8">View EarnCheck on the App Store</a></div>
+</section>
+</div>
+<section id="method" class="explain"><h2>How to calculate split shift hours</h2>
+<p>Add the time between each clock-in and clock-out, then subtract unpaid breaks taken inside those periods. The gap between periods is already excluded. A paid break stays in your hours.</p>
+<h3>Worked example</h3><p>10:30 to 14:00 is 3 hours 30 minutes. 17:00 to 22:15 is 5 hours 15 minutes. Subtract a 15-minute unpaid break during dinner service and the total is 8 hours 30 minutes, or 8.50 decimal hours. The three-hour gap stays off the timesheet.</p>
+<h3>Midnight and base pay</h3><p>Day 1 and Day 2 are consecutive calendar days. The calculator uses the clock times you enter. On a clock-change night, check the elapsed time with your time records. Entering an hourly rate multiplies it by paid minutes divided by 60. This estimate excludes tips, premiums, overtime and deductions.</p>
+</section>
+<noscript><p>Enable JavaScript to edit the calculator. The worked example above shows how to calculate your total manually.</p></noscript></main>
+<footer><a href="https://youneedthisapp.github.io/">Browse more tools and apps from Honest Little Apps</a></footer>
+<script id="shift-math">
+'use strict';
+function clockMinutes(time) {
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return NaN;
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+function calculate(periods, rateText = '') {
+  if (periods.length < 2 || periods.length > 4) throw Error('Use two to four work periods.');
+  const rows = [];
+  let clocked = 0, breaks = 0, gap = 0;
+  periods.forEach((p, i) => {
+    const label = 'Period ' + (i + 1);
+    if (![0, 1].includes(p.inDay) || ![0, 1].includes(p.outDay)) throw Error(label + ' needs a valid day.');
+    const start = p.inDay * 1440 + clockMinutes(p.start);
+    const end = p.outDay * 1440 + clockMinutes(p.end);
+    if (!Number.isFinite(start) || !Number.isFinite(end)) throw Error('Enter a start and end time for ' + label.toLowerCase() + '.');
+    if (end <= start) throw Error(label + ' must end after it starts. For an overnight period, set the end to Day 2.');
+    if (end - start > 1440) throw Error(label + ' exceeds 24 hours. Check its times and days.');
+    if (i && start < rows[i - 1].end) throw Error(label + ' starts before the previous period ends. Check its time and day.');
+    const unpaid = p.breakText === '' ? 0 : Number(p.breakText);
+    if (!Number.isInteger(unpaid) || unpaid < 0 || unpaid > end - start) throw Error(label + ' needs whole unpaid minutes between zero and its duration.');
+    if (i) gap += start - rows[i - 1].end;
+    rows.push({start, end, unpaid});
+    clocked += end - start;
+    breaks += unpaid;
+  });
+  const rate = rateText === '' ? null : Number(rateText);
+  if (rate !== null && (!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(rateText) || !Number.isFinite(rate * 48))) throw Error('Enter a positive hourly rate or zero, using up to two decimal places.');
+  const paid = clocked - breaks;
+  return {rows, span: rows[rows.length - 1].end - rows[0].start, gap, breaks, paid, pay: rate === null ? null : rate * paid / 60};
+}
+function duration(n) { return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }
+function clockLabel(n) {return 'Day ' + (Math.floor(n / 1440) + 1) + ' ' + duration(n % 1440).padStart(5,'0');}
+function formatMoney(pay, currency) {return new Intl.NumberFormat('en',{style:'currency',currency,currencyDisplay:'code'}).format(pay);}
+function timesheet(r, currency) {
+  const periods = r.rows.map(p => clockLabel(p.start) + '–' + clockLabel(p.end) + (p.unpaid ? ' (' + p.unpaid + ' min unpaid)' : '')).join(' / ');
+  return periods + ' | Paid ' + duration(r.paid) + ' (' + (r.paid / 60).toFixed(2) + ' h) | Gap ' + duration(r.gap) + (r.pay === null ? '' : ' | Base pay ' + formatMoney(r.pay,currency));
+}
+</script>
+<script>
+const byId = id => document.getElementById(id);
+const examples = {
+  meal:[['10:30',0,'14:00',0,'0'],['17:00',0,'22:15',0,'15']],
+  night:[['18:00',0,'22:30',0,'15'],['23:45',0,'03:15',1,'0']]
+};
+let result = null;
+function makePeriod(values) {
+  const group = document.createElement('fieldset');
+  group.className = 'period';
+  const i = byId('periods').children.length + 1;
+  group.innerHTML = '<legend>Period ' + i + '</legend><div class="fields"><div><label>Clock in<input class="start" type="time" required></label><label class="day-label">Clock-in day<select class="day inDay"><option value="0">Day 1</option><option value="1">Day 2</option></select></label></div><div><label>Clock out<input class="end" type="time" required></label><label class="day-label">Clock-out day<select class="day outDay"><option value="0">Day 1</option><option value="1">Day 2</option></select></label></div><label class="break-field">Unpaid minutes<input type="number" min="0" step="1" inputmode="numeric" class="unpaid" placeholder="0"></label></div>';
+  ['.start','.inDay','.end','.outDay','.unpaid'].forEach((selector,j) => group.querySelector(selector).value = values[j]);
+  byId('periods').append(group);
+  return group;
+}
+function update() {
+  const groups = Array.from(byId('periods').children);
+  byId('add').disabled = groups.length >= 4;
+  byId('remove').disabled = groups.length <= 2;
+  byId('copystatus').textContent = '';
+  byId('manual-wrap').hidden = true;
+  try {
+    const periods = groups.map(group => {
+      const value = c => group.querySelector(c).value;
+      const minutesField = group.querySelector('.unpaid');
+      return {start:value('.start'),end:value('.end'),inDay:Number(value('.inDay')),outDay:Number(value('.outDay')),breakText:minutesField.validity.badInput ? 'invalid' : minutesField.value};
+    });
+    const rate = byId('rate');
+    result = calculate(periods, rate.validity.badInput ? 'invalid' : rate.value);
+    byId('error').hidden = true;
+    byId('detail').hidden = false;
+    byId('copy').disabled = false;
+    byId('decimal').hidden = false;
+    byId('total').textContent = duration(result.paid);
+    byId('decimal').textContent = (result.paid / 60).toFixed(2) + ' decimal hours';
+    byId('gap').textContent = duration(result.gap);
+    byId('span').textContent = duration(result.span);
+    byId('breaks').textContent = result.breaks + ' min';
+    byId('moneyrow').hidden = result.pay === null;
+    byId('money').textContent = result.pay === null ? '' : formatMoney(result.pay, byId('currency').value);
+    const bar = byId('bar');
+    bar.replaceChildren();
+    function segment(className, minutes) {
+      if (minutes === 0) return;
+      const el = document.createElement('span');
+      el.className = className;
+      el.style.flex = minutes + ' 1 0';
+      bar.append(el);
+    }
+    result.rows.forEach((p,i) => {
+      if (i) segment('gap',p.start - result.rows[i-1].end);
+      segment('seg',p.end - p.start);
+    });
+    bar.setAttribute('aria-label', result.rows.length + ' work periods with ' + duration(result.gap) + ' hours and minutes between periods.');
+    byId('first').textContent = clockLabel(result.rows[0].start);
+    byId('last').textContent = clockLabel(result.rows[result.rows.length-1].end);
+  } catch (error) {
+    result = null;
+    byId('total').textContent = '—';
+    byId('decimal').hidden = true;
+    byId('detail').hidden = true;
+    byId('copy').disabled = true;
+    byId('error').textContent = error.message;
+    byId('error').hidden = false;
+  }
+}
+function loadExample(name) {
+  byId('periods').replaceChildren();
+  examples[name].forEach(makePeriod);
+  update();
+}
+byId('meal').onclick = () => loadExample('meal');
+byId('night').onclick = () => loadExample('night');
+byId('add').onclick = () => {
+  const previousDay = byId('periods').lastElementChild.querySelector('.outDay').value;
+  const group = makePeriod(['',previousDay,'',previousDay,'0']);
+  update();
+  group.querySelector('.start').focus();
+};
+byId('remove').onclick = () => {byId('periods').lastElementChild.remove();update();byId('add').focus();};
+byId('periods').addEventListener('input', update);
+byId('periods').addEventListener('change', update);
+byId('rate').addEventListener('input', update);
+byId('currency').addEventListener('change', update);
+byId('copy').onclick = async () => {
+  if (!result) return;
+  const line = timesheet(result,byId('currency').value);
+  try {
+    await navigator.clipboard.writeText(line);
+    byId('copystatus').textContent = 'Timesheet line copied.';
+  } catch {
+    byId('manual-wrap').hidden = false;
+    byId('manual').value = line;
+    byId('manual').focus();
+    byId('manual').select();
+    byId('copystatus').textContent = 'Your line is selected. Copy it using your device.';
+  }
+};
+loadExample('meal');
+</script></body></html>
