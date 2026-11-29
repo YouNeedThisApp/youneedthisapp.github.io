@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Switch and Gate Maze Game | Play Five Free Logic Puzzles</title><meta name="description" content="Play five free switch-and-gate mazes. Flip the switches, collect the lamps and reach the exit. Includes keyboard and touch controls."><link rel="canonical" href="https://youneedthisapp.github.io/switch-and-gate-maze-game.html"><meta property="og:title" content="Switch and Gate Maze Game | Play Five Free Logic Puzzles"><meta property="og:description" content="Play five free switch-and-gate mazes. Flip the switches, collect the lamps and reach the exit. Includes keyboard and touch controls."><meta property="og:url" content="https://youneedthisapp.github.io/switch-and-gate-maze-game.html"><meta property="og:type" content="website"><meta name="theme-color" content="#172829"><meta name="apple-itunes-app" content="app-id=6819705249"><style>:root{--ink:#172829;--panel:#284948;--accent:#a7e5b4}*{box-sizing:border-box}html{color-scheme:dark;background:var(--ink);scroll-behavior:smooth}body{margin:0;color:#f7f5e7;font:16px/1.55 system-ui,sans-serif}a{color:inherit;text-underline-offset:4px}header,main,footer{width:min(1050px,calc(100% - 2rem));margin:auto}header{padding:1.2rem 0;border-bottom:1px solid #ffffff40;display:flex;align-items:center;justify-content:space-between;gap:.8rem;font-size:.9rem}header a:first-child{font-weight:850;text-decoration:none}.brandmark{display:inline-block;width:12px;height:12px;margin-right:.5rem;background:var(--accent);border-radius:3px;transform:rotate(-12deg)}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,5vw,4rem);align-items:center;padding:clamp(2rem,7vw,5rem) 0 2.2rem}h1,h2,h3{margin:.28em 0 .55em;line-height:1.04;letter-spacing:-.045em}h1{font-size:clamp(2.55rem,7vw,5.4rem);max-width:13ch}h2{font-size:clamp(1.6rem,3.8vw,2.65rem)}h3{font-size:1.35rem}.hero p{color:#f4eddd;margin:.7rem 0;max-width:47ch;font-size:1.12rem}.illustration{background:linear-gradient(145deg,var(--panel),#0002);border:1px solid #ffffff50;border-radius:1.15rem;padding:clamp(1rem,4vw,1.85rem);box-shadow:8px 8px 0 #0004;min-width:0}.illustration .kicker{font-size:.76rem;letter-spacing:.15em;font-weight:800;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem}.illustration strong{line-height:1.08;font-size:clamp(1.5rem,4vw,2.65rem);display:block;overflow-wrap:anywhere}.sheet{background:#fbf5e6;color:#201c27;padding:clamp(1rem,4vw,2rem);border-radius:1.15rem;color-scheme:light}.sheet p{margin:.5rem 0 1rem}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.85rem 0}button,.store{display:inline-flex;align-items:center;min-height:44px;border:1px solid #574d5d;border-radius:.6rem;background:#fffaf0;color:#25202d;padding:.54rem .8rem;font:inherit;font-weight:740;cursor:pointer;text-decoration:none}button.primary,.store{background:var(--accent);color:#201d2b;border-color:#554659}button:disabled{opacity:.58;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a96500;outline-offset:3px}.result{border:1px solid #9d8a9e;padding:.7rem .85rem;background:#f3e8e7;border-radius:.6rem;margin:.85rem 0;min-height:3rem}.related{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.15rem;border:1px solid #ffffff55;border-radius:.75rem;margin:1.25rem 0 2rem;background:var(--panel)}.related p{margin:.3rem 0;color:#f7ead9}.related strong{font-size:1.17rem}.buy{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.fine{font-size:.84rem}.details{padding:.4rem 0 1.3rem;max-width:74ch}.details p,.details li{color:#eee3d3}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:.95rem}td,th{border-bottom:1px solid #c5b8be;padding:.58rem .5rem;vertical-align:top}caption{text-align:left;font-weight:800;padding:.4rem .5rem}footer{padding:1rem 0 2rem;border-top:1px solid #ffffff40;font-size:.87rem;color:#eadbcf}.count{font-variant-numeric:tabular-nums;font-weight:800}.mini{display:inline-grid;grid-auto-flow:column;gap:.3rem;margin-top:.85rem}.mini span{width:18px;height:6px;border-radius:5px;background:var(--accent);animation:reveal .65s ease both;animation-delay:calc(var(--i)*65ms)}@keyframes reveal{from{transform:scaleX(.2);opacity:.1}to{transform:scaleX(1);opacity:1}}[hidden]{display:none!important}@media(max-width:690px){.hero{grid-template-columns:1fr}.illustration{max-width:460px}.related{flex-direction:column;align-items:flex-start}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.gate-art{display:flex;gap:.3rem}.gate-art span{flex:1;background:#28423a;border:1px solid #79ad99;border-radius:.4rem;text-align:center;padding:.35rem;color:#d6f5b5;font-size:clamp(1rem,4vw,1.6rem);font-weight:850}.game-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:1.15rem}.keys{display:grid;width:162px;grid-template-columns:repeat(3,1fr);gap:.28rem}.keys button{justify-content:center;padding:.28rem;font-size:1.1rem}.keys button:first-child{grid-column:2}.keys button:nth-child(2){grid-column:1}#board{display:grid;align-self:start;gap:3px;background:#162d29;padding:5px;border-radius:.55rem;max-width:480px}.cell{aspect-ratio:1;display:grid;place-items:center;border-radius:4px;background:#d6e6cb;color:#1a382c;font-weight:850;font-size:clamp(.82rem,2.7vw,1.38rem)}.cell.wall{background:#38504a;color:transparent}.cell.door{background:#f6cfa8;color:#5a2825}.cell.open{background:#9fccbd;color:#214b45}.cell.switch{background:#d3b7db;color:#4b265d}.cell.lamp{background:#ffe48b;color:#3e3110}.cell.exit{background:#407b68;color:white}.cell.player{background:#276258;color:#f1ffd7}@media(max-width:690px){.game-layout{grid-template-columns:1fr}}</style><meta property="og:image" content="https://headless-vewgdsetogj-simpletonfacts-140e.wix-site-host.com/switch-and-gate-maze-game-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></head><body><header><a href="/"><i class="brandmark" aria-hidden="true"></i>Honest Little Apps</a><a href="/#directory">App collection</a></header><main><section class="hero"><div><h1>The door you opened can close behind you.</h1><p>Flip the switches, collect every lamp and find the exit in five original mazes. The fifth room makes you cross an old switch carefully.</p></div><div class="illustration" aria-hidden="true"><p class="kicker">Switch and Gate</p><div class="gate-art"><span>â—†</span><span>A</span><span>â–£</span><span>B</span><span>â†—</span></div><strong style="margin-top:.6rem">Five gated rooms</strong></div></section><section class="sheet"><h2>Play the switch-and-gate maze</h2><p id="room" class="count">Room 1 of 5</p><p id="boardHelp">Move with the arrow keys while focused on the maze, or use the buttons. A switch flips every gate of its letter. Collect all lamps before leaving.</p><div class="game-layout"><div id="board" tabindex="0" aria-label="Maze board" aria-describedby="boardHelp"></div><div><div class="keys" aria-label="Move player"><button type="button" data-move="up" aria-label="Move up">â†‘</button><button type="button" data-move="left" aria-label="Move left">â†</button><button type="button" data-move="down" aria-label="Move down">â†“</button><button type="button" data-move="right" aria-label="Move right">â†’</button></div><div class="actions"><button type="button" id="undo">Undo</button><button type="button" id="reset">Restart room</button></div><p class="result" id="result" role="status">Collect the lamp and reach the exit.</p><button class="primary" type="button" id="next" hidden>Next room</button></div></div><p class="fine">â—† You Â· â—‹ Lamp Â· A/B Gate Â· a/b Switch Â· â†— Exit</p><noscript>Turn on JavaScript to play the five rooms.</noscript></section><aside class="related"><div><strong>Take the next maze offline</strong><p>MazeFang is an iPhone logic-puzzle game built around gates and route planning.</p></div><div class="buy"><a class="store" data-store href="https://apps.apple.com/us/app/apple-store/id6819705249?pt=129123876&amp;ct=switch-and-gate-maze-game-us&amp;mt=8">Get MazeFang for iPhone</a><a class="fine" data-store href="https://apps.apple.com/ca/app/apple-store/id6819705249?pt=129123876&amp;ct=switch-and-gate-maze-game-ca&amp;mt=8">Canada App Store</a></div></aside><section class="details"><h2>How do switch mazes work?</h2><p>A switch changes every gate with a matching letter from closed to open or from open to closed. Walking back onto a switch counts as another flip. Check which gates your next move changes before you commit to the route. Undo reverses a step including any switch or lamp it changed.</p><p>For a fast start in Room 1, go down to switch <strong>a</strong> before trying to cross gate A. A closed gate stops movement until its switch has been pressed.</p></section></main><footer><a href="/#directory">Explore the iPhone app collection</a></footer><script>'use strict';
+const $ = id => document.getElementById(id);
+const channel = new URLSearchParams(location.search).get('via');
+if (['blog','arcade','index','teacher','place'].includes(channel)) for (const anchor of document.querySelectorAll('[data-store]')) {
+  const link = new URL(anchor.href);
+  link.searchParams.set('ct',link.searchParams.get('ct')+'-'+channel);
+  anchor.href = link.href;
+}
+const rawRooms = [
+  ['#######','#S.A.E#','#.#*###','#a..###','#######'],
+  ['#########','#S.A.B.E#','#.#.#*###','#a..#b###','#.#...###','#..*..###','#########'],
+  ['#########','#S.A.*.E#','#.###B###','#...a..b#','#.#####.#','#..*....#','#########'],
+  ['##########','#S..A.*.E#','#a##B###.#','#..*..b#.#','##B#####.#','#..*.....#','##########'],
+  ['###########','#E.B.A...S#','#####a###.#','#*.A...b#.#','#.#####.#.#','#...*...#.#','#######...#','###########']
+];
+const vectors = {up:[-1,0],down:[1,0],left:[0,-1],right:[0,1]};
+const switches = {a:1,b:2};
+const gates = {A:1,B:2};
+function model(layout) {
+  const cells = layout.map(row=>[...row]);
+  const lamps = [];
+  let start;
+  for (let row=0; row<cells.length; row+=1) for (let column=0; column<cells[row].length; column+=1) {
+    if (cells[row][column]==='S') start={row,column,gates:0,lamps:0};
+    if (cells[row][column]==='*') lamps.push(row+','+column);
+  }
+  return {cells, start, lamps, goal:(1<<lamps.length)-1};
+}
+function step(room, state, dir){
+  const [dr,dc] = vectors[dir];
+  const row = state.row+dr;
+  const column = state.column+dc;
+  const tile = room.cells[row]?.[column];
+  if (!tile || tile==='#') return null;
+  if (gates[tile] && !(state.gates & gates[tile])) return null;
+  if (tile==='E' && state.lamps!==room.goal) return null;
+  const lamp = room.lamps.indexOf(row+','+column);
+  return {row,column,gates:state.gates^(switches[tile]||0),lamps:state.lamps | (lamp<0 ? 0 : 1<<lamp)};
+}
+function finished(room,state){
+  return room.cells[state.row][state.column]==='E';
+}
+if (typeof module === 'object' && module.exports) module.exports = {rawRooms,vectors,model,step,finished};
+if (typeof document !== 'undefined') {
+  const rooms = rawRooms.map(model);
+  let index = 0;
+  let current;
+  let history;
+  function render(){
+    const room=rooms[index];
+    $('room').textContent='Room '+(index+1)+' of '+rooms.length+' Â· '+history.length+' moves';
+    $('board').style.gridTemplateColumns='repeat('+room.cells[0].length+',minmax(0,1fr))';
+    const fragment=document.createDocumentFragment();
+    for (let row=0; row<room.cells.length; row+=1) for (let column=0; column<room.cells[row].length; column+=1) {
+      const tile = room.cells[row][column];
+      const lamp = room.lamps.indexOf(row+','+column);
+      const activeLamp = lamp>=0 && !(current.lamps & (1<<lamp));
+      const cell=document.createElement('span');
+      cell.className='cell';
+      cell.setAttribute('aria-hidden','true');
+      if (row===current.row && column===current.column) {
+        cell.classList.add('player');
+        cell.textContent='â—†';
+      } else if (tile==='#') cell.classList.add('wall');
+      else if (gates[tile]) {
+        cell.classList.add(current.gates & gates[tile] ? 'open' : 'door');
+        cell.textContent=tile;
+      } else if (switches[tile]) {
+        cell.classList.add('switch');
+        cell.textContent=tile;
+      } else if (activeLamp) {
+        cell.classList.add('lamp');
+        cell.textContent='â—‹';
+      } else if (tile==='E') {
+        cell.classList.add('exit');
+        cell.textContent='â†—';
+      }
+      fragment.append(cell);
+    }
+    $('board').replaceChildren(fragment);
+    const open = Object.entries(gates).filter(([,bit]) => current.gates&bit).map(([letter])=>letter).join(' and ') || 'none';
+    const lamps = room.lamps.length - room.lamps.filter((_,i)=>current.lamps&(1<<i)).length;
+    $('board').setAttribute('aria-label','Maze board, row '+(current.row+1)+', column '+(current.column+1)+'. Open gates: '+open+'. Lamps left: '+lamps+'.');
+    const won=finished(room,current);
+    $('next').hidden=!won;
+    $('next').textContent=index===rooms.length-1 ? 'Play again' : 'Next room';
+    $('undo').disabled=!history.length;
+  }
+  function reset(){
+    current=rooms[index].start;
+    history=[];
+    $('result').textContent='Collect every lamp and reach the exit.';
+    render();
+  }
+  function move(dir){
+    const room=rooms[index];
+    if (finished(room,current)) return;
+    const next=step(room,current,dir);
+    if (!next) {
+      $('result').textContent='That path is blocked. Open the gate or collect any remaining lamps.';
+      return;
+    }
+    history.push(current);
+    const toggled=current.gates^next.gates;
+    const lampFound=current.lamps!==next.lamps;
+    current=next;
+    render();
+    if (finished(room,current)){
+      $('result').textContent=index===rooms.length-1 ? 'All five rooms cleared.' : 'Room cleared in '+history.length+' moves.';
+      return;
+    }
+    if (toggled) {
+      const letter = toggled===1 ? 'A':'B';
+      $('result').textContent='Gate '+letter+' '+(current.gates & toggled ? 'opened.':'closed.');
+    } else if (lampFound) $('result').textContent='Lamp collected.';
+    else $('result').textContent='Moved '+dir+'.';
+  }
+  for (const button of document.querySelectorAll('[data-move]')) button.addEventListener('click',()=>move(button.dataset.move));
+  $('board').addEventListener('keydown',event=>{
+    if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key.slice(5).toLowerCase());
+  });
+  $('undo').addEventListener('click',()=>{
+    if (!history.length) return;
+    current=history.pop();
+    render();
+    $('result').textContent='Last move undone.';
+  });
+  $('reset').addEventListener('click',reset);
+  $('next').addEventListener('click',()=>{
+    index=(index+1)%rooms.length;
+    reset();
+    $('board').focus();
+  });
+  reset();
+}
+</script></body></html>
