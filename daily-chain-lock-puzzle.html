@@ -34,7 +34,7 @@ function makeBoard(day, practice) {
 const el = id => document.getElementById(id), names = ['I','II','III'], dirs=['N','E','S','W'], full=['north','east','south','west'];
 let practice=0, day, board, state, history, hints, done, paint, saveKey;
 const source=new URLSearchParams(location.search).get('via');
-const sources={dles:'chain-dleslist',dgg:'chain-dlegames',sky:'chain-bluesky',board:'chain-board',slowden:'chain-slowden',daily:'chain-dailygames'};
+const sources={dles:'chain-dleslist',dgg:'chain-dlegames',sky:'chain-bluesky',board:'chain-board',slowden:'chain-slowden',pin:'chain-pinterest',daily:'chain-dailygames'};
 if(Object.prototype.hasOwnProperty.call(sources,source))for(const id of ['store','finish']){const url=new URL(el(id).href);url.searchParams.set('ct',sources[source]);el(id).href=url.href}
 function save(){if(practice!==0)return;try{localStorage.setItem(saveKey,JSON.stringify({history,state,hints}))}catch(e){}}
 function start(){
