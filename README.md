@@ -13,3 +13,10 @@ Independent iPhone apps for practical jobs, quiet moments and five-minute games.
 The web tools are free. App Store pages show available in-app purchases.
 
 [Studio app finder](https://youneedthisapp.github.io/) · [New app releases RSS](https://youneedthisapp.github.io/app-releases.xml)
+
+
+## Pocket Drills
+
+- [Ice Slide Maze](https://hla-pocket-drills.simpletonfacts.workers.dev/ice-slide-maze.html) — three shortest-route challenges, an undo button and one-move hints. Also playable on [SlowDen](https://slowden.com/games/ice-slide-maze-stop-on-the-exit/).
+- [Hotel English listening practice](https://hla-pocket-drills.simpletonfacts.workers.dev/hotel-name-listening-practice.html) — listen for the corrected surname and room number, then check the transcript.
+- [Parking garage exit grace period calculator](https://hla-pocket-drills.simpletonfacts.workers.dev/parking-garage-exit-grace-period-calculator.html) — work back from the earlier of the payment expiration and posted gate cutoff.
