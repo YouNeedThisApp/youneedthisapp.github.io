@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Cost per Serving Calculator | DinnerHandy</title>
+<meta name="description" content="Divide a recipe’s ingredient cost by the portions you get. See the meal cost, grocery checkout total and how far each serving is from the target.">
+<meta name="apple-itunes-app" content="app-id=6826415429">
+<link rel="canonical" href="https://youneedthisapp.github.io/recipe-cost-per-serving-calculator.html">
+<meta property="og:title" content="What does dinner actually cost per serving?">
+<meta property="og:description" content="Compare the cost of the ingredients you use with what you pay at checkout.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7efdd;color:#222719;font:1.03rem/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:1rem clamp(.9rem,3vw,2rem) 3rem}a{color:#29452d;text-underline-offset:.2em}header{padding:1rem 0;border-bottom:1px solid #b7ad96;font-weight:750}h1,h2,output{font-family:Georgia,serif}h1{font-size:clamp(2.65rem,8vw,5.5rem);line-height:.99;letter-spacing:-.05em;margin:.5rem 0 1rem;max-width:12ch}h2{font-size:1.65rem;margin:0 0 .55rem}.intro{padding:2rem 0 1.1rem}.intro p{margin:0;max-width:58ch}.label{font-weight:750;letter-spacing:.11em;text-transform:uppercase;font-size:.85rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.paper,.result,.handoff{padding:clamp(1rem,3vw,1.65rem);border-radius:.85rem}.paper{background:#fff8e9;border:1px solid #b7ad96}.result{background:#253728;color:#fbf5e5;box-shadow:inset 0 -.6rem #334b38}.result p{margin:.15rem 0 1.2rem}.result output{display:block;color:#fbcd5c;font-size:clamp(2.8rem,8vw,5.1rem);line-height:1.05;font-variant-numeric:tabular-nums}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.fields label{display:grid;gap:.2rem;font-size:.92rem}.fields input,.fields select,button,.cta{font:inherit;min-height:44px;padding:.43rem .65rem;border-radius:.4rem}.fields input,.fields select{width:100%;min-width:0;background:#fffdf6;border:1px solid #82765f}.cta,button{display:inline-block;background:#fbcd5c;color:#292611;border:1px solid #796223;font-weight:750;text-decoration:none;cursor:pointer;margin-top:.7rem}.handoff{border:1px solid #b7ad96;margin-top:1rem}.handoff h2,.handoff p{margin-bottom:.4rem}article{margin:2rem 0;max-width:68ch}footer{border-top:1px solid #b7ad96;padding-top:1rem}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #935b06;outline-offset:3px}@media(max-width:670px){.grid{grid-template-columns:1fr}}
+</style></head><body><main><header><a href="/">Honest Little Apps</a></header>
+<section class="intro"><p class="label">Recipe cost per serving calculator</p><h1>What does dinner cost per plate?</h1><p>Price the ingredients you’ll use. Then see what each plate costs and what you’ll actually pay at checkout.</p></section>
+<div class="grid"><form id="cost-form" class="paper"><h2>Price the recipe</h2><div class="fields">
+<label>Ingredients used<input id="ingredient-cost" type="number" min="0" max="9999" step=".01" value="17.40" required></label>
+<label>Servings made<input id="servings" type="number" min="1" max="999" step="1" value="6" required></label>
+<label>Checkout total (optional)<input id="checkout" type="number" min="0" max="9999" step=".01" value="23.00"></label>
+<label>Target per serving (optional)<input id="target" type="number" min="0" max="9999" step=".01" value="3.00"></label>
+<label>Currency<select id="currency"><option>USD</option><option>CAD</option></select></label></div>
+<button type="submit">Calculate plate cost</button></form>
+<section class="result" aria-live="polite"><span class="label">Per serving</span><output id="per-plate">$2.90</output><p id="recipe-total">$17.40 of ingredients across 6 servings.</p><p id="checkout-total">$23.00 at checkout.</p><p id="target-gap">$0.10 under your target per serving.</p></section></div>
+<aside class="handoff"><h2>Still deciding what to cook?</h2><p>Open DinnerHandy for easy dinner ideas when you want a choice you can act on tonight.</p><a class="cta" href="https://apps.apple.com/us/app/dinnerhandy-easy-dinner-ideas/id6826415429?pt=129123876&amp;ct=hla-plate-cost-us&amp;mt=8">Download DinnerHandy</a> · <a href="https://apps.apple.com/ca/app/dinnerhandy-easy-dinner-ideas/id6826415429?pt=129123876&amp;ct=hla-plate-cost-ca&amp;mt=8">Canadian App Store</a></aside>
+<article><h2>How to calculate a recipe’s cost per serving</h2><p>Count only the portion of each package you cook with, add those costs, and divide by the servings you actually make. If a $4 bag of rice supplies four equal recipe portions, count $1 for the portion you use. Include any tax you actually pay in the checkout field if you want to estimate cash spent today.</p><p>Example: $17.40 spent on the ingredients used makes six $2.90 servings. A $23 checkout is possible if you buy full packages and save the ingredients you do not use.</p><a href="/taco-bar-calculator.html">Plan quantities for a taco bar</a></article>
+<footer><a href="/">Browse the complete app catalog</a> · <a href="https://headless-ouruqwxsfes-simpletonfacts-140e.wix-site-host.com/">Try more free browser tools</a></footer></main>
+<script>
+const get = id => document.getElementById(id);
+const cents = id => Math.round(Number(get(id).value) * 100);
+get('cost-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const count = Number(get('servings').value);
+  const recipe = cents('ingredient-cost');
+  const currency = new Intl.NumberFormat('en', {style:'currency', currency:get('currency').value});
+  const money = value => currency.format(value / 100);
+  const plate = recipe / count;
+  get('per-plate').value = money(plate);
+  get('recipe-total').textContent = money(recipe) + ' of ingredients across ' + count + (count === 1 ? ' serving.' : ' servings.');
+  get('checkout-total').textContent = get('checkout').value ? money(cents('checkout')) + ' at checkout.' : '';
+  const gap = (cents('target') * count - recipe) / count;
+  get('target-gap').textContent = !get('target').value ? '' : gap === 0 ? 'Exactly at your target.' : Math.abs(gap) < .5 ? 'Within one cent of your target per serving.' : money(Math.abs(gap)) + (gap < 0 ? ' over' : ' under') + ' your target per serving.';
+});
+</script></body></html>
