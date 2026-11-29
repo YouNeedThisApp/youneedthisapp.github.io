@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Honest Apps</ShortName>
+  <Description>Find an iPhone app from Honest Little Apps by name or task.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" method="get" template="https://youneedthisapp.github.io/?q={searchTerms}&amp;via=browser-search#directory"/>
+  <Query role="example" searchTerms="parking"/>
+</OpenSearchDescription>
