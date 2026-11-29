@@ -1,0 +1,31 @@
+name: Publish the Practice Counter asset branch
+on:
+  push:
+    paths:
+      - '.github/workflows/practice-counter-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the studio archive and prepare the static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin refs/heads/practice-counter-static >/dev/null; then exit 0; fi
+          test ! -e practice-counter
+          curl --fail --location --retry 2 --max-time 60 'https://drive.usercontent.google.com/download?id=1dPxblvY9R6VnLdM7QG_PQ_MKOzx0XRrc&export=download&confirm=t' --output "$RUNNER_TEMP/practice-counter.zip"
+          echo "043c650d58e59dd052e9f2d785cc51837862f0ea9aec09edc0a12cdd748898b7  $RUNNER_TEMP/practice-counter.zip" | sha256sum -c -
+          git switch -c practice-counter-static
+          unzip -q "$RUNNER_TEMP/practice-counter.zip" 'practice-counter/*'
+          test -f practice-counter/index.html
+          test "$(find practice-counter -name '*.html' | wc -l)" -eq 8
+          test "$(find practice-counter -name '*.wav' | wc -l)" -eq 20
+          git add -- practice-counter
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add the eight Practice Counter pages and twenty listening recordings'
+          git push origin HEAD:refs/heads/practice-counter-static
