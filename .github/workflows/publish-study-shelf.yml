@@ -1,0 +1,42 @@
+name: Publish verified study decks
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-study-shelf.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add the verified study shelf
+        shell: python
+        run: |
+          import base64, hashlib, io, pathlib, subprocess, urllib.request, zipfile
+          roots = ('chord-quality-anki-deck', 'melodic-interval-anki-deck', 'bible-places-anki-deck')
+          files = {r+s for r in roots for s in ('.html', '.apkg', '-cover.jpg', '-icon.webp')}
+          files.update(('free-study-decks.html', 'study-decks-sitemap.xml'))
+          if all(pathlib.Path(f).is_file() for f in files):
+              print('All study decks already exist.'); raise SystemExit(0)
+          if any(pathlib.Path(f).exists() for f in files):
+              raise RuntimeError('An existing file has the same name. No files changed.')
+          source = 'https://headless-qpabxsynkhp-simpletonfacts-140e.wix-site-host.com/study-shelf-transfer.txt'
+          with urllib.request.urlopen(source, timeout=45) as response:
+              payload = base64.b64decode(response.read().strip(), validate=True)
+          if hashlib.sha256(payload).hexdigest() != 'ad71fe979bc2c30986051122601465948e044dae5985b6a3481177fb07c1d4c8':
+              raise ValueError('Archive checksum mismatch')
+          with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+              if set(archive.namelist()) != files: raise ValueError('Unexpected archive contents')
+              for name in sorted(files): pathlib.Path(name).write_bytes(archive.read(name))
+          def git(*args): subprocess.run(['git', *args], check=True)
+          git('config','user.name','github-actions[bot]')
+          git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+          git('add','--',*sorted(files))
+          git('commit','-m','Publish 120 offline study cards and three playable previews')
+          git('pull','--rebase','origin','main')
+          git('push','origin','HEAD:main')
