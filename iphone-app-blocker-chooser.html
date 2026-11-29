@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Stop Opening an App on iPhone | Screen Time Chooser</title>
+<meta name="description" content="Pick a rule for the iPhone app you keep opening. Compare an Apple Screen Time limit, a short access pass, and a limit that carries extra minutes into tomorrow.">
+<link rel="canonical" href="https://youneedthisapp.github.io/iphone-app-blocker-chooser.html">
+<meta property="og:title" content="Pick a rule for the app you keep opening"><meta property="og:description" content="Try three real approaches to limiting one distracting app on iPhone."><meta property="og:url" content="https://youneedthisapp.github.io/iphone-app-blocker-chooser.html"><meta property="og:type" content="website"><meta name="theme-color" content="#101d1c">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101d1c;color:#f4f7e9;font:16px/1.55 ui-sans-serif,system-ui,sans-serif}a{color:inherit;text-underline-offset:3px}main,header,footer{width:min(1040px,calc(100% - 2rem));margin:auto}header,footer{padding:1rem 0;border-bottom:1px solid #46645a;font-size:.9rem}header a{text-decoration:none;font-weight:800}header span{color:#adf1a6;margin-right:.45rem}footer{border-top:1px solid #46645a;border-bottom:0;color:#b8cdc4;margin-top:2rem}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1rem,6vw,4rem);padding:clamp(2rem,7vw,5rem) 0 2rem;align-items:center}h1,h2,h3{line-height:1.05;letter-spacing:-.045em;margin:.35em 0}h1{font-size:clamp(2.65rem,7.5vw,5.75rem);max-width:13ch;margin-top:0}h2{font-size:clamp(1.6rem,4.5vw,2.8rem)}h3{font-size:1.2rem}.quiet{color:#c4d6cd}.intro{max-width:44ch;font-size:1.12rem}.face{background:#1e3730;border:1px solid #507261;border-radius:1.25rem;padding:1.1rem 1.25rem;box-shadow:8px 8px #0a1513}.face p{margin:.2rem 0;color:#d5e7dc}.screen{font:700 clamp(2.2rem,8vw,4.55rem)/1.13 ui-monospace,monospace;color:#adf1a6;letter-spacing:-.085em}.scale{display:flex;gap:4px;margin:.8rem 0}.scale i{height:11px;flex:1;background:#617f71;border-radius:4px;transition:background .18s}.scale i.on{background:#adf1a6}.chooser{background:#f3f3df;color:#162e27;border-radius:1.2rem;padding:clamp(1rem,4vw,2rem);color-scheme:light}.chooser p{margin:.55rem 0 1rem}.scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.scenarios button{font:inherit;font-weight:730;text-align:left;padding:.7rem .8rem;border:1px solid #728a7e;border-radius:.6rem;min-height:60px;background:#fcfff4;color:#193029;cursor:pointer}.scenarios button[aria-pressed=true]{background:#1d432f;color:#f6ffeb;border-color:#1d432f}.result{margin-top:1.15rem;padding:1rem 1.05rem;background:#dce9d8;border-left:4px solid #365a48;border-radius:.3rem .65rem .65rem .3rem;min-height:170px}.result h3{font-size:1.45rem}.button-link{display:inline-flex;align-items:center;min-height:44px;font-weight:780;background:#163f2b;color:#f7faed;padding:.45rem .7rem;text-decoration:none;border-radius:.5rem;margin-right:.7rem}.smalllink{font-size:.92rem;font-weight:700}.math{padding:.65rem 0 0}label{font-weight:690;display:inline-flex;align-items:center;gap:.55rem;margin-right:.65rem}input{color:inherit;background:white;width:4.5rem;font:inherit;min-height:42px;border:1px solid #5c7b70;border-radius:.45rem;padding:.25rem .35rem}output{display:block;font-weight:750;margin:.6rem 0}.details{max-width:840px;padding-top:1rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}.cards article{border:1px solid #527065;border-radius:.8rem;padding:.85rem 1rem;background:#182e28}.cards p{margin:.55rem 0;color:#cadbd1}li{margin:.28rem 0}:focus-visible{outline:3px solid #97782a;outline-offset:3px}.cards a{color:#c4efad}@media(max-width:700px){.hero{grid-template-columns:1fr}.face{max-width:460px}.cards{grid-template-columns:1fr}}@media(max-width:480px){.scenarios{grid-template-columns:1fr}.scenarios button{min-height:44px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a href="/"><span aria-hidden="true">■</span>Honest Little Apps</a></header>
+<main><section class="hero"><div><h1>Pick a rule for the app you keep opening.</h1><p class="intro quiet">Sometimes you need to answer a message. Sometimes you look up and ten minutes are gone. Try a limit that fits the reason you opened it.</p></div><div class="face" aria-hidden="true"><p id="panelLabel">Example access pass</p><div class="screen" id="panelValue">05:00</div><div class="scale"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><p id="panelDetail">The app locks again when the pass ends.</p></div></section>
+<section class="chooser" aria-labelledby="choose"><h2 id="choose">How do you want to limit the app?</h2><div class="scenarios"><button type="button" data-kind="pass" aria-pressed="true">Let me in briefly</button><button type="button" data-kind="budget" aria-pressed="false">Make extra time count tomorrow</button><button type="button" data-kind="apple" aria-pressed="false">Give me a daily cap</button></div>
+<div class="result"><h3 id="resultTitle">Try a timed pass with FocusPass</h3><p id="resultCopy">Choose a reason to open an app and use it for a short timed pass. When the pass ends, FocusPass locks it again. This fits an app you still need on your phone.</p><div class="math" id="budgetMath" hidden><label>Daily allowance <input type="number" min="0" max="1440" step="1" inputmode="numeric" id="allowance" value="30"></label><label>Minutes borrowed <input type="number" min="0" max="1440" step="1" inputmode="numeric" id="borrowed" value="10"></label><output id="next" for="allowance borrowed">Example allowance tomorrow: 20 min</output></div><div id="choiceLinks"><a class="button-link" href="https://apps.apple.com/us/app/apple-store/id6795610975?pt=129123876&amp;ct=blocker-chooser-pass-us&amp;mt=8">Get FocusPass for iPhone</a><a class="smalllink" href="https://apps.apple.com/ca/app/apple-store/id6795610975?pt=129123876&amp;ct=blocker-chooser-pass-ca&amp;mt=8">Canada App Store</a></div><p id="announcer" class="sr" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0"></p></div>
+<noscript>All three options are described below.</noscript></section>
+<section class="details" aria-labelledby="compare"><h2 id="compare">Three ways to limit one iPhone app</h2><p class="quiet">Start with the rule that addresses your situation. The two third-party apps below are made by Honest Little Apps.</p><div class="cards"><article><h3>Time a short opening</h3><p>For an app you still need for messages or work, FocusPass gives you a timed window. You choose a reason first. The app locks again when the window ends.</p><a href="https://apps.apple.com/us/app/apple-store/id6795610975?pt=129123876&amp;ct=blocker-chooser-pass-us&amp;mt=8">See FocusPass on the App Store</a></article><article><h3>Borrow from tomorrow</h3><p>Time Debt lets you borrow extra time from the next day's allowance. For example, borrowing ten minutes against a 30-minute allowance leaves 20 minutes the next day.</p><a href="https://apps.apple.com/us/app/apple-store/id6792393696?pt=129123876&amp;ct=blocker-chooser-budget-us&amp;mt=8">See Time Debt on the App Store</a></article><article><h3>Set a daily allowance</h3><p>Open Settings, then Screen Time. Turn on App &amp; Website Activity if prompted. Under App Limits, add a limit and expand the category to select an individual app. Exact controls depend on your iOS version.</p><a href="https://support.apple.com/guide/iphone/set-schedules-and-time-allowances-iphb0c7313c9/ios">Apple’s App Limits instructions</a></article></div></section>
+</main><footer><a href="/#directory">Explore the iPhone app collection</a></footer>
+<script>
+'use strict';
+const appSupport = 'https://support.apple.com/guide/iphone/set-schedules-and-time-allowances-iphb0c7313c9/ios';
+const choices = {
+  pass:{title:'Try a timed pass with FocusPass',description:'Choose a reason to open an app and use it for a short timed pass. When the pass ends, FocusPass locks it again. This fits an app you still need on your phone.',label:'Example access pass',value:'05:00',detail:'The app locks again when the pass ends.',marks:3,id:'6795610975',name:'FocusPass'},
+  budget:{title:'Carry extra minutes into tomorrow with Time Debt',description:'Set an allowance and try the arithmetic below. Time Debt borrows extra minutes from the next day. The calculator illustrates the rule with simple allowances.',label:'Example allowance tomorrow',value:'20 min',detail:'Every borrowed minute comes out of the next allowance.',marks:4,id:'6792393696',name:'Time Debt'},
+  apple:{title:'Start with Apple Screen Time',description:'In Settings, open Screen Time and choose App Limits. Add a limit for the app and decide how long to allow it each day. This is built into the iPhone.',label:'Example daily cap',value:'30 min',detail:'The limit is set in iPhone Settings.',marks:6}
+};
+const byId = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('[data-kind]')];
+const bars = [...document.querySelectorAll('.scale i')];
+const allowedVia = ['blog','video','studio'];
+const via = new URLSearchParams(location.search).get('via');
+function storeLink(id,kind,country){
+  const url = new URL('https://apps.apple.com/'+country+'/app/apple-store/id'+id);
+  url.searchParams.set('pt','129123876');
+  url.searchParams.set('ct','blocker-chooser-'+kind+'-'+country+(allowedVia.includes(via)?'-'+via:''));
+  url.searchParams.set('mt','8');
+  return url.href;
+}
+function makeLink(href,label,className){
+  const a = document.createElement('a');
+  a.href=href;
+  a.textContent=label;
+  a.className=className;
+  return a;
+}
+function updateBudget(){
+  const allowance = byId('allowance');
+  const borrowed = byId('borrowed');
+  const valid = [allowance,borrowed].every(input => input.value!=='' && input.validity.valid);
+  const minutes = Math.max(0,allowance.valueAsNumber-borrowed.valueAsNumber);
+  byId('next').textContent=valid?'Example allowance tomorrow: '+minutes+' min':'Enter whole minutes from 0 to 1440.';
+  byId('panelValue').textContent=valid?minutes+' min':'—';
+}
+function render(kind){
+  const option=choices[kind];
+  byId('resultTitle').textContent=option.title;
+  byId('resultCopy').textContent=option.description;
+  byId('panelLabel').textContent=option.label;
+  byId('panelValue').textContent=option.value;
+  byId('panelDetail').textContent=option.detail;
+  bars.forEach((bar,index)=>bar.classList.toggle('on',index<option.marks));
+  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.kind===kind)));
+  byId('budgetMath').hidden=kind!=='budget';
+  if(kind==='budget') updateBudget();
+  const links=byId('choiceLinks');
+  if(option.id) links.replaceChildren(makeLink(storeLink(option.id,kind,'us'),'Get '+option.name+' for iPhone','button-link'),makeLink(storeLink(option.id,kind,'ca'),'Canada App Store','smalllink'));
+  else links.replaceChildren(makeLink(appSupport,'Open Apple’s Screen Time guide','button-link'));
+  byId('announcer').textContent=option.title;
+}
+buttons.forEach(button=>button.addEventListener('click',()=>render(button.dataset.kind)));
+['allowance','borrowed'].forEach(id=>byId(id).addEventListener('input',updateBudget));
+if(allowedVia.includes(via)) render('pass');
+</script></body></html>
