@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dinner Picker for Two | Pass the Phone and Find a Match</title><meta name="description" content="Can’t decide what to eat? Vote privately on quick dinner ideas, pass the phone, and see which meals you both want. Free, with no account."><link rel="canonical" href="https://youneedthisapp.github.io/dinner-picker-for-two.html"><meta property="og:type" content="website"><meta property="og:title" content="Dinner Picker for Two"><meta property="og:url" content="https://youneedthisapp.github.io/dinner-picker-for-two.html"><meta property="og:description" content="Two people. Four quick dinner ideas. Vote separately and see what you both want."><meta name="apple-itunes-app" content="app-id=6826415429"><style>
+:root{color-scheme:light;--paper:#fcf2dd;--ink:#30261e;--muted:#675346;--green:#1d503c;--red:#9d3028;--line:#bfa88a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:var(--green);text-underline-offset:.19em}button,select{font:inherit;touch-action:manipulation}a:focus-visible,button:focus-visible,select:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}.wrap{width:min(calc(100% - 34px),1080px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:19px 0;font-weight:800}header a{text-decoration:none}.hero{padding:46px 0 23px;display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:center}.hero h1,h2{font-family:Georgia,serif;letter-spacing:-.05em;line-height:.99;margin:0}.hero h1{font-size:clamp(3rem,8vw,6rem);max-width:12ch}.hero p{max-width:43ch;color:var(--muted);font-size:1.08rem}.hero .kicker{color:var(--red);font-size:.8rem;text-transform:uppercase;font-weight:900;letter-spacing:.14em}.art{min-height:200px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;border:1px solid #6e231f;border-radius:17px;background:repeating-linear-gradient(45deg,#982f29 0 13px,#a33b32 14px 27px)}.plate{width:140px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:9px solid #fff5d6;outline:2px solid #dcbb7c;box-shadow:10px 11px 0 #6c251e;background:#f3d994;color:#59322a;text-align:center;font:700 1.35rem/1 Georgia,serif;transform:rotate(-12deg)}.plate:first-child{position:absolute;transform:translate(-56px,-9px) rotate(-12deg);z-index:1}.plate:last-child{transform:translate(53px,13px) rotate(13deg);background:#dbe5ae}.plate small{display:block;font:900 .67rem/1.1 system-ui,sans-serif;color:#694232;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}.board,.detail,.native{border:1px solid var(--line);border-radius:16px;background:#fff9ec;padding:clamp(16px,4vw,30px);margin-bottom:16px}.board{min-height:230px}.board h2,.detail h2,.native h2{font-size:clamp(1.85rem,4vw,3rem);margin-bottom:.42em}.board p,.detail p,.native p{color:var(--muted);margin:.5em 0}.step{font-size:.8rem;font-weight:850;text-transform:uppercase;letter-spacing:.12em;color:var(--red)!important}.fields{display:flex;flex-wrap:wrap;gap:13px;margin:15px 0}.fields label{display:grid;gap:4px;font-weight:760}select,button,.store{border:1px solid var(--line);border-radius:7px;padding:10px 13px;background:#fff4d9;color:var(--ink);min-height:44px;font-weight:780}button{cursor:pointer}button:hover,.store:hover{border-color:var(--green)}.primary,.store:first-of-type{background:var(--green);color:#fff5e4;border-color:var(--green)}.buttons,.stores{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.store{text-decoration:none;display:inline-flex;align-items:center}.recipe{border-left:4px solid var(--red);background:#fdf0d1;padding:12px 14px;margin:12px 0 16px}.recipe strong{font:700 1.44rem/1.15 Georgia,serif}.recipe p{font-size:.95rem}.detail details{border-top:1px solid var(--line);padding-top:10px}.detail summary{font-weight:760;cursor:pointer}progress{display:block;width:100%;max-width:380px;height:10px;accent-color:var(--green)}.resultFlash{animation:arrive .32s ease-out}@keyframes arrive{from{transform:translateY(5px);opacity:.6}to{transform:none;opacity:1}}footer{padding:5px 0 27px}[hidden]{display:none!important}@media(max-width:630px){.hero{grid-template-columns:1fr;gap:4px;padding-top:29px}.art{min-height:145px}.plate{width:98px;font-size:1.08rem;border-width:5px}.plate:first-child{transform:translate(-34px,-7px) rotate(-12deg)}.plate:last-child{transform:translate(40px,9px) rotate(13deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><header class="wrap"><a href="/">Honest Little Apps</a><a href="#app">DinnerHandy for iPhone</a></header><main class="wrap"><section class="hero"><div><p class="kicker">Dinner picker for two</p><h1>“I don’t mind.”<br>“Except that.”</h1><p>Pass the phone. Vote separately on four dinners. See the dinner you can agree on.</p></div><div class="art" aria-hidden="true"><div class="plate"><div><small>First vote</small>Yes?</div></div><div class="plate"><div><small>Second vote</small>Also yes.</div></div></div></section>
+<section class="board" aria-labelledby="activity-title"><p class="step" id="step">Tonight’s shortlist</p><h2 id="activity-title" tabindex="-1">What can you cook tonight?</h2><form id="setup"><div class="fields"><label>Time until dinner<select id="time"><option value="15">15 minutes</option><option value="25" selected>25 minutes</option><option value="40">40 minutes</option></select></label><label>Shortlist<select id="diet"><option value="all">Anything</option><option value="veg">Vegetarian ideas</option></select></label></div><button type="submit" class="primary">Start the vote</button></form><div id="vote" hidden><progress id="progress" max="4" value="0" aria-label="Meals voted on"></progress><div class="recipe"><strong id="meal"></strong><p id="effort"></p><p id="what"></p></div><div class="buttons" aria-label="Vote on this dinner"><button type="button" data-score="2" class="primary">I’d eat this</button><button type="button" data-score="1">Maybe</button><button type="button" data-score="0">Skip</button></div></div><p id="summary" role="status" hidden></p><div class="recipe" id="result" hidden><strong id="winner"></strong><p id="winning-effort"></p><p id="winning-what"></p></div><div class="buttons"><button type="button" id="pass" class="primary" hidden>Start second vote</button><button type="button" id="copy" hidden>Copy dinner idea</button><button type="button" id="again" hidden>Start a new vote</button></div></section>
+<section class="detail"><h2>How does the dinner picker work?</h2><p>Choose a time limit and a vegetarian or mixed shortlist. Vote on the same four meals one person at a time. Any dinner either person skips is out. The strongest shared vote wins, with the quicker dish breaking a tie.</p><details><summary>How private are the votes?</summary><p>Pass one phone or computer to the other person at the turn change. The first votes disappear from the screen before the second person starts. Votes stay on this page and clear on reload. The result only names the meal and whether you both said yes.</p></details></section>
+<section class="native" id="app"><h2>Get one dinner that fits your kitchen</h2><p>DinnerHandy picks a meal based on the time, energy and washing-up you can handle. Try the free check-in and cooking mode on iPhone or iPad.</p><div class="stores"><a class="store" href="https://apps.apple.com/us/app/apple-store/id6826415429?pt=129123876&amp;ct=dinner-two-us&amp;mt=8">App Store · US</a><a class="store" href="https://apps.apple.com/ca/app/apple-store/id6826415429?pt=129123876&amp;ct=dinner-two-ca&amp;mt=8">App Store · Canada</a></div></section></main><footer class="wrap"><a href="/taco-bar-calculator.html">Planning tacos for a crowd?</a> · <a href="/#directory">All studio apps</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const menu=[
+  {name:'Lemon chickpea wraps',time:12,active:9,veg:true,idea:'Mash canned chickpeas with lemon and olive oil. Add cucumber and lettuce and roll into tortillas.'},
+  {name:'Tomato and mozzarella toast',time:12,active:8,veg:true,idea:'Toast thick bread, add tomatoes and mozzarella, then finish under the broiler. Use beans on the side if you want it more filling.'},
+  {name:'Black bean tacos',time:15,active:10,veg:true,idea:'Warm canned black beans with cumin, then fill tortillas with beans, shredded cabbage and a spoon of salsa.'},
+  {name:'Lemon white bean bowls',time:15,active:10,veg:true,idea:'Warm a pouch of rice, then add white beans, chopped cucumber, herbs and a squeeze of lemon.'},
+  {name:'Tuna and cucumber pita',time:12,active:10,veg:false,idea:'Mix canned tuna with lemon and yogurt, then pack it in pita with cucumber and greens.'},
+  {name:'Pesto pea pasta',time:20,active:11,veg:true,idea:'Boil pasta, add peas near the end, drain and toss with pesto. Use vegetarian pesto for the vegetarian choice.'},
+  {name:'Mushroom and spinach quesadillas',time:22,active:14,veg:true,idea:'Sauté sliced mushrooms and spinach, fold them into tortillas with cheese, and toast both sides.'},
+  {name:'Tomato and lentil soup',time:25,active:9,veg:true,idea:'Simmer canned lentils with crushed tomatoes, vegetable stock and a little paprika. Serve with toast.'},
+  {name:'Baked potato with beans and cheese',time:40,active:8,veg:true,idea:'Use a microwave to start the potato, then crisp the skin in the oven. Split it and add warm beans and cheese.'},
+  {name:'Roasted vegetables and couscous',time:38,active:13,veg:true,idea:'Roast chopped peppers, zucchini and chickpeas. Make couscous while they cook and finish with lemon.'},
+  {name:'Salmon and green bean tray',time:30,active:10,veg:false,idea:'Roast salmon and green beans together on a sheet pan. Serve with couscous and lemon.'}
+];
+let chosen=[], votes=[[],[]], voter=0, current=0, result=null;
+const effort=dish=>'About '+dish.time+' minutes total · '+dish.active+' minutes hands-on';
+function step(text,title) { $('step').textContent=text; $('activity-title').textContent=title; $('activity-title').focus(); }
+function showMeal() {
+  const dish=chosen[current];
+  $('vote').hidden=false; $('pass').hidden=true; $('summary').hidden=true;
+  step('Person '+(voter+1)+' · Dinner '+(current+1)+' of '+chosen.length,'Would you eat this tonight?');
+  $('progress').value=current; $('progress').max=chosen.length;
+  $('meal').textContent=dish.name; $('what').textContent=dish.idea; $('effort').textContent=effort(dish);
+}
+function finish() {
+  const matches=chosen.map((dish,index)=>({dish,a:votes[0][index],b:votes[1][index]})).filter(x=>x.a>0&&x.b>0).sort((x,y)=>(y.a+y.b)-(x.a+x.b)||x.dish.time-y.dish.time);
+  result=matches[0];
+  $('vote').hidden=true; $('again').hidden=false; $('summary').hidden=false;
+  step('Both votes counted',result?(result.a+result.b===4?'You both said yes.':'A dinner you can agree on.'):'No shared pick tonight.');
+  if(!result){$('summary').textContent='Every idea was skipped by at least one person. Start again with a wider time limit, or use DinnerHandy for an individual pick.';return;}
+  $('summary').textContent=matches.length===1?'One dish made it through both votes.':matches.length+' dishes survived both votes. This one had the strongest shared vote.';
+  $('result').hidden=false; $('result').classList.add('resultFlash'); $('copy').hidden=false;
+  $('winner').textContent=result.dish.name; $('winning-effort').textContent=effort(result.dish); $('winning-what').textContent=result.dish.idea;
+}
+$('setup').addEventListener('submit',event=>{
+  event.preventDefault();
+  const max=Number($('time').value);
+  const pool=menu.filter(dish=>dish.time<=max&&($('diet').value==='all'||dish.veg));
+  // Keep the shortlist varied by including dishes close to the selected time limit.
+  chosen=[...pool].sort((a,b)=>b.time-a.time).slice(0,4);
+  votes=[[],[]]; voter=current=0; result=null;
+  $('setup').hidden=true; showMeal();
+});
+for(const button of document.querySelectorAll('[data-score]'))button.addEventListener('click',()=>{
+  votes[voter].push(Number(button.dataset.score)); current+=1;
+  if(current<chosen.length){showMeal();return;}
+  if(voter===1){finish();return;}
+  $('vote').hidden=true; $('pass').hidden=false; $('summary').hidden=false;
+  $('summary').textContent='Hand over the phone. The first person’s votes are tucked away.';
+  step('First vote saved','Pass the phone.');
+});
+$('pass').addEventListener('click',()=>{voter=1;current=0;showMeal();});
+$('copy').addEventListener('click',async()=>{
+  const text=result.dish.name+'\n'+effort(result.dish)+'\n'+result.dish.idea;
+  try{await navigator.clipboard.writeText(text);$('summary').textContent='Dinner idea copied.';}
+  catch{$('summary').textContent='Select the dinner details to copy them.';}
+});
+$('again').addEventListener('click',()=>{
+  for(const id of ['pass','again','copy','result','summary'])$(id).hidden=true;
+  $('result').classList.remove('resultFlash'); $('setup').hidden=false;
+  step('Tonight’s shortlist','What can you cook tonight?');
+});
+const source=new URLSearchParams(location.search).get('via');
+if(['blog','directory','social'].includes(source))for(const anchor of document.querySelectorAll('.stores a')){const url=new URL(anchor.href);url.searchParams.set('ct',url.searchParams.get('ct')+'-'+source);anchor.href=url.href;}
+</script></body></html>
