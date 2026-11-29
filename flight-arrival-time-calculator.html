@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Arrival Time Calculator &amp; Family Call Planner | Honest Little Apps</title>
+<meta name="description" content="Enter departure time and flight duration to find your local landing date, the time back home, and your first chance to call family after baggage claim.">
+<link rel="canonical" href="https://youneedthisapp.github.io/flight-arrival-time-calculator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="When can I call home after landing?"><meta property="og:description" content="One arrival, three clocks. Work out landing time and the first call inside your family's preferred hours."><meta property="og:url" content="https://youneedthisapp.github.io/flight-arrival-time-calculator.html">
+<meta name="theme-color" content="#142d37">
+<style>
+:root{color-scheme:light;--ink:#142d37;--line:#b8c8ca;--paper:#f4f4e9;--white:#fffef6;--teal:#0f514e;--mint:#b9f5cd;--red:#a13a18;--mono:'Courier New',monospace;font-family:Inter,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;line-height:1.5}.wrap{width:min(1180px,calc(100% - 56px));margin:auto}header{border-bottom:1px solid var(--line);padding:18px 0}header .wrap,.mast,.rail,.stamp,.sectiontop,.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;letter-spacing:-.04em;display:inline-flex;align-items:center;gap:10px;font-size:1.13rem}.badge{display:inline-grid;place-items:center;background:var(--ink);color:var(--paper);width:30px;height:30px;border-radius:9px;font:900 20px var(--mono)}a{color:var(--teal);text-underline-offset:4px}.mast{padding:38px 0 25px;align-items:flex-end}.kicker,.tag,.amount,.airport-code,.mini,.eyebrow{font:700 .79rem/1.35 var(--mono);text-transform:uppercase;letter-spacing:.09em}.kicker{color:var(--teal);margin:0 0 10px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.6rem,5.7vw,5rem);line-height:.98;margin-bottom:14px;letter-spacing:-.072em;max-width:850px}h2{font-size:1.4rem;line-height:1.1;letter-spacing:-.025em}.dek{font-size:1.04rem;max-width:655px;margin:0;color:#3d5761}.toprow{align-items:stretch;display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:20px}form,.boarding{border-radius:18px;border:1px solid var(--line)}form{background:var(--white);padding:24px}form h2{margin-bottom:17px}fieldset{border:0;padding:0;margin:0;min-width:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}label{display:block;font-size:.91rem;font-weight:700;margin:0 0 4px}select,input,button{font:inherit}input,select{width:100%;min-width:0;padding:9px 10px;border:1px solid #93a5a6;border-radius:7px;color:var(--ink);background:#fff;min-height:43px}.duration{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duration label{font-size:.81rem}details{margin:15px 0 0;border-top:1px solid var(--line);padding-top:11px}summary{font-weight:750;cursor:pointer}details .fields{margin:13px 0 0}.submitline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:17px 0 0}.btn{font-weight:750;border:0;border-radius:8px;background:var(--ink);color:#fff;padding:11px 18px;cursor:pointer}.btn:hover{background:var(--teal)}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ef8a28;outline-offset:3px}.copy{background:var(--mint);color:var(--ink);font-size:.9rem}.copy:hover{background:#ddffe7}.note{font-size:.83rem;color:#465d63;line-height:1.45}.err{color:#8a260a;font-weight:700}.fold{margin-top:12px;background:#fff2d7;padding:12px;border-radius:6px}.boarding{position:relative;overflow:hidden;background:var(--ink);color:#fffdf1;border-color:var(--ink);display:flex;flex-direction:column}.bhead{background:#20585b;padding:18px 24px 20px;position:relative;overflow:hidden}.stamp{color:var(--mint);font:700 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase}.stamp span:last-child{letter-spacing:.04em}.route{display:flex;gap:13px;align-items:center;margin:14px 0 0}.airport-code{font-size:clamp(1.8rem,5vw,2.7rem);color:#fffaf1;letter-spacing:-.08em}.sky{flex:1;height:40px;position:relative;overflow:hidden}.sky:before{content:'';position:absolute;bottom:-36px;left:0;right:0;border:2px dashed #b7e0ce;border-bottom:0;height:64px;border-radius:50% 50% 0 0;transform:rotate(-3deg)}.plane{font-family:'Segoe UI Symbol',sans-serif;color:#ffcc73;position:absolute;left:50%;top:-3px;font-size:1.55rem;transform:rotate(4deg);text-shadow:0 0 8px #20585b}.arrival{padding:20px 24px 14px}.tag{margin:0 0 3px;color:#bdd6d2}.bigtime{font-weight:750;letter-spacing:-.075em;line-height:1;font-size:clamp(2.8rem,5.5vw,4.7rem);margin-bottom:6px}.relday{display:inline-block;padding:2px 7px;background:#f6c981;color:#242e28;border-radius:4px;font:700 .79rem var(--mono);letter-spacing:0}.context{color:#e1e9df}.parallel{display:grid;grid-template-columns:1fr 1fr;margin:0 24px;padding:12px 0;border-block:1px dashed #698184;gap:12px}.minor-time{font-size:1.33rem;font-weight:750;display:block}.minor-date{font-size:.88rem;color:#c9dbd7;display:block}.callout{padding:14px 24px 18px}.callout p{color:#f7f4e7;margin:5px 0 10px}.notlive{padding:12px 24px;background:#233e47;color:#dbebe8;font-size:.83rem;margin-top:auto}.notice{padding:15px 24px;background:#fff2d7;color:#7a3019;margin:0}.app,.read{margin:20px 0;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:21px 24px}.app{display:flex;align-items:center;justify-content:space-between;gap:16px;border-left:6px solid var(--teal)}.app h2,.read h2{margin:0 0 5px}.app p,.read p{margin-bottom:0}.stores{display:flex;gap:12px;align-items:center;flex-shrink:0}.stores .btn{text-decoration:none}.read{display:grid;grid-template-columns:1fr 1fr;gap:24px}.read h2{font-size:1.15rem}.read p{font-size:.95rem}footer{margin:24px 0 32px;font-size:.88rem}.copystatus{font-size:.88rem;color:#ddefd5}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.fallback{display:block;margin-top:8px;width:100%;min-height:76px;font:1rem/1.5 inherit}.fallback[hidden],[hidden]{display:none!important}@keyframes pass{from{opacity:.4;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}.updated .arrival{animation:pass .38s ease-out}@media(prefers-reduced-motion:reduce){.updated .arrival{animation:none}}@media(max-width:840px){.wrap{width:min(690px,calc(100% - 32px))}.toprow{grid-template-columns:1fr}.mast{padding-top:27px}.app{align-items:flex-start;flex-direction:column}.read{grid-template-columns:1fr}.bigtime{font-size:3.6rem}}@media(max-width:440px){.wrap{width:calc(100% - 20px)}form,.read,.app{padding:16px}.fields{gap:10px}.flightdate{grid-column:1/-1}.stamp{font-size:.72rem}.arrival,.callout,.bhead{padding-inline:16px}.parallel{margin-inline:16px}.brand{font-size:1rem}header .wrap>a{font-size:.9rem}.airport-code{font-size:2.2rem}}
+</style>
+</head><body>
+<header><div class="wrap"><span class="brand"><span class="badge" aria-hidden="true">H</span> Honest Little Apps</span><a href="https://headless-qpabxsynkhp-simpletonfacts-140e.wix-site-host.com/find-an-iphone-app.html">App finder</a></div></header>
+<main class="wrap">
+<div class="mast"><div><p class="kicker">Travel desk / Family clocks</p><h1>Flight arrival time calculator</h1><p class="dek">What time will you land, and will anyone be awake to take your call? Turn a departure time and flight length into a landing card you can send home.</p></div></div>
+<noscript><p>This interactive calculator needs JavaScript. The Toronto–Tokyo worked example below shows the calculation.</p></noscript>
+<div class="toprow">
+<form id="trip"><h2>Your flight</h2>
+<div class="fields"><div><label for="origin">From</label><select required id="origin"></select></div><div><label for="destination">To</label><select required id="destination"></select></div>
+<div><label for="date">Departure date</label><input id="date" type="date" min="1970-01-01" max="2100-12-31" value="2026-12-01" required></div><div><label for="time">Departure local time</label><input id="time" type="time" value="14:00" required></div>
+<fieldset><legend class="sr">Flight duration</legend><label for="hours">Flight hours</label><input id="hours" type="number" inputmode="numeric" value="13" min="0" max="168" required></fieldset><div><label for="minutes">Extra minutes</label><input id="minutes" type="number" inputmode="numeric" value="0" min="0" max="59" required></div></div>
+<div class="fold" id="foldBox" hidden><label for="foldChoice">This clock time occurs twice. Which departure?</label><select id="foldChoice"></select></div>
+<details><summary>Family location and call preferences</summary><div class="fields"><div><label for="family">Family clock</label><select id="family"></select></div><div><label for="buffer">Minutes after landing</label><input type="number" inputmode="numeric" id="buffer" min="0" max="1440" value="30" required></div><div><label for="wake">Calls welcome from</label><input type="time" id="wake" value="08:00" required></div><div><label for="sleep">Until</label><input type="time" id="sleep" value="21:00" required></div></div></details>
+<div class="submitline"><button class="btn" type="submit">Calculate arrival</button></div><p id="error" class="err" role="alert" hidden></p></form>
+<section class="boarding" aria-label="Calculated landing card" id="card"><div class="bhead"><div class="stamp"><span>Landing card</span><span id="duration">13 h in transit</span></div><div class="route" aria-hidden="true"><span class="airport-code" id="fromCode">YYZ</span><span class="sky"><span class="plane">✈</span></span><span class="airport-code" id="toCode">HND</span></div></div>
+<p id="changeNote" class="notice" hidden>Flight details changed. Calculate again for an updated landing card.</p>
+<div id="results"><div class="arrival"><p class="tag" id="arrTitle">Landing in Tokyo</p><div class="bigtime" id="arrTime">5:00 PM</div><span id="arrDate" class="context">Wed, Dec 2, 2026</span> <span class="relday" id="dayLabel">next day</span></div>
+<div class="parallel"><div><span class="tag" id="homeTitle">Back in Toronto</span><strong class="minor-time" id="homeTime">3:00 AM</strong><span class="minor-date" id="homeDate">Wed, Dec 2</span></div><div><span class="tag" id="familyTitle">Family in Toronto</span><strong class="minor-time" id="familyTime">3:00 AM</strong><span class="minor-date" id="familyDate">Wed, Dec 2</span></div></div>
+<div class="callout"><div class="tag">First family call</div><p id="callText">Wed, Dec 2 at 8:00 AM in Toronto · 10:00 PM in Tokyo.</p><button type="button" class="btn copy" id="copy">Copy landing card</button> <span role="status" id="copyStatus" class="copystatus"></span><textarea class="fallback" id="copyText" aria-label="Landing card text to copy" readonly hidden></textarea></div></div>
+<div class="notlive">Uses your entered flight length. Check your airline for live flight status.</div></section></div>
+<section class="app"><div><h2>Keep their clock on your iPhone.</h2><p>Blip keeps family time zones together so you can check their local time before calling.</p></div><div class="stores"><a class="btn" href="https://apps.apple.com/us/app/blip-family-time-zone-clock/id6830901901?pt=129123876&amp;ct=flight-family-web&amp;mt=8">View Blip · U.S.</a><a href="https://apps.apple.com/ca/app/blip-family-time-zone-clock/id6830901901?pt=129123876&amp;ct=flight-family-web&amp;mt=8">Canada</a></div></section>
+<section class="read"><div><h2>Why does the calendar day change?</h2><p>A 2:00 PM Toronto departure on December 1, 2026 plus 13 hours lands at 5:00 PM on December 2 in Tokyo. It is only 3:00 AM back in Toronto. Flying east from Tokyo to Honolulu can put your landing on an earlier local date.</p></div><div><h2>How is the first call chosen?</h2><p>The planner adds your post-landing buffer, then finds the first minute inside the family’s chosen local hours. The default is 30 minutes after landing and calls between 8 AM and 9 PM. Already know both ticket times? <a href="https://honest-practice-room.simpletonfacts.workers.dev/flight-duration-calculator-time-zones.html">Calculate the actual flight duration.</a></p></div></section>
+<p id="announce" class="sr" role="status"></p></main><footer class="wrap">Times use your browser’s time-zone rules. Your itinerary stays on this device.</footer>
+<script>
+/* Each city and airport uses its own IANA zone, including seasonal rules. */
+const airports=[
+ ['AKL','Auckland','Pacific/Auckland'],['AMS','Amsterdam','Europe/Amsterdam'],['ANC','Anchorage','America/Anchorage'],['ARN','Stockholm','Europe/Stockholm'],['ATL','Atlanta','America/New_York'],['ATH','Athens','Europe/Athens'],['AUH','Abu Dhabi','Asia/Dubai'],['BCN','Barcelona','Europe/Madrid'],['BER','Berlin','Europe/Berlin'],['BKK','Bangkok','Asia/Bangkok'],['BNE','Brisbane','Australia/Brisbane'],['BOG','Bogotá','America/Bogota'],['BOM','Mumbai','Asia/Kolkata'],['BOS','Boston','America/New_York'],['CAI','Cairo','Africa/Cairo'],['CDG','Paris','Europe/Paris'],['CGK','Jakarta','Asia/Jakarta'],['CPT','Cape Town','Africa/Johannesburg'],['DEL','Delhi','Asia/Kolkata'],['DEN','Denver','America/Denver'],['DFW','Dallas','America/Chicago'],['DOH','Doha','Asia/Qatar'],['DUB','Dublin','Europe/Dublin'],['DXB','Dubai','Asia/Dubai'],['EWR','Newark','America/New_York'],['FCO','Rome','Europe/Rome'],['FRA','Frankfurt','Europe/Berlin'],['GRU','São Paulo','America/Sao_Paulo'],['HKG','Hong Kong','Asia/Hong_Kong'],['HND','Tokyo (Haneda)','Asia/Tokyo'],['HNL','Honolulu','Pacific/Honolulu'],['IAD','Washington, DC','America/New_York'],['IAH','Houston','America/Chicago'],['ICN','Seoul','Asia/Seoul'],['IST','Istanbul','Europe/Istanbul'],['JFK','New York','America/New_York'],['JNB','Johannesburg','Africa/Johannesburg'],['KTM','Kathmandu','Asia/Kathmandu'],['KUL','Kuala Lumpur','Asia/Kuala_Lumpur'],['LAS','Las Vegas','America/Los_Angeles'],['LAX','Los Angeles','America/Los_Angeles'],['LHR','London','Europe/London'],['LIM','Lima','America/Lima'],['LIS','Lisbon','Europe/Lisbon'],['MAD','Madrid','Europe/Madrid'],['MEL','Melbourne','Australia/Melbourne'],['MEX','Mexico City','America/Mexico_City'],['MIA','Miami','America/New_York'],['MNL','Manila','Asia/Manila'],['NBO','Nairobi','Africa/Nairobi'],['NRT','Tokyo (Narita)','Asia/Tokyo'],['ORD','Chicago','America/Chicago'],['PEK','Beijing','Asia/Shanghai'],['PER','Perth','Australia/Perth'],['PHX','Phoenix','America/Phoenix'],['PVG','Shanghai','Asia/Shanghai'],['SCL','Santiago','America/Santiago'],['SEA','Seattle','America/Los_Angeles'],['SFO','San Francisco','America/Los_Angeles'],['SIN','Singapore','Asia/Singapore'],['SYD','Sydney','Australia/Sydney'],['TPE','Taipei','Asia/Taipei'],['YYC','Calgary','America/Edmonton'],['YHZ','Halifax','America/Halifax'],['YUL','Montréal','America/Toronto'],['YVR','Vancouver','America/Vancouver'],['YYT','St. John’s','America/St_Johns'],['YYZ','Toronto','America/Toronto'],['ZRH','Zürich','Europe/Zurich']
+];
+const byCode=new Map(airports.map(([code,name,zone])=>[code,{code,name:name.split(' (')[0],zone}]));
+const minute=60000,day=1440*minute,formatters=new Map();
+function formatter(zone,options){
+ const key=zone+JSON.stringify(options);
+ if(!formatters.has(key))formatters.set(key,new Intl.DateTimeFormat('en-US',{timeZone:zone,...options}));
+ return formatters.get(key);
+}
+function parts(ms,zone){
+ const fields=formatter(zone,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(ms);
+ return Object.fromEntries(fields.filter(item=>item.type!=='literal').map(item=>[item.type,Number(item.value)]));
+}
+function wallAsUtc(p){return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);}
+function candidates(date,time,zone){
+ const [year,month,dd]=date.split('-').map(Number),[hour,min]=time.split(':').map(Number);
+ const wanted=Date.UTC(year,month-1,dd,hour,min),offsets=new Set();
+ for(let h=-36;h<=36;h+=6){
+  const sample=wanted+h*60*minute;
+  offsets.add(wallAsUtc(parts(sample,zone))-sample);
+ }
+ return [...offsets].map(offset=>wanted-offset).filter(ms=>wallAsUtc(parts(ms,zone))===wanted).sort((a,b)=>a-b);
+}
+function minutesOfDay(time){const [h,m]=time.split(':').map(Number);return h*60+m;}
+function firstCall(ready,zone,start,end){
+ if(start===end)throw Error('Please use different opening and closing times for family calls.');
+ for(let elapsed=0;elapsed<=72*60;elapsed++){
+  const ms=ready+elapsed*minute,p=parts(ms,zone),clock=p.hour*60+p.minute;
+  if(start<end ? clock>=start&&clock<end : clock>=start||clock<end)return ms;
+ }
+ throw Error('No matching family call window was found within three days.');
+}
+function civilDay(p){return Date.UTC(p.year,p.month-1,p.day)/day;}
+function dayChange(departure,from,arrival,to){return civilDay(parts(arrival,to))-civilDay(parts(departure,from));}
+function textDay(delta){return delta===0?'same day':delta===1?'next day':delta===-1?'previous day':Math.abs(delta)+' days '+(delta>0?'later':'earlier');}
+const timeFmt={hour:'numeric',minute:'2-digit'},dateFmt={weekday:'short',month:'short',day:'numeric'},longDate={...dateFmt,year:'numeric'};
+function formatted(ms,zone,opts){return formatter(zone,opts).format(ms);}
+function offsetText(ms,zone){return formatted(ms,zone,{hour:'numeric',timeZoneName:'longOffset'}).split(' ').slice(-1)[0];}
+function shortTime(ms,point){return formatted(ms,point.zone,timeFmt);}
+function localStamp(ms,point){return formatted(ms,point.zone,dateFmt)+' at '+shortTime(ms,point)+' in '+point.name;}
+</script>
+<script>
+const el=id=>document.getElementById(id),form=el('trip');
+const sorted=[...airports].sort((a,b)=>a[1].localeCompare(b[1],'en'));
+for(const id of ['origin','destination','family']){
+ const select=el(id);
+ if(id==='family')select.add(new Option('Same as departure','same'));
+ const airportGroup=document.createElement('optgroup');airportGroup.label='Airports';
+ for(const [code,name] of sorted)airportGroup.append(new Option(name+' · '+code,code));
+ select.append(airportGroup);
+ const zones=typeof Intl.supportedValuesOf==='function'?Intl.supportedValuesOf('timeZone'):[];
+ const zoneGroup=document.createElement('optgroup');zoneGroup.label='Other time zones';
+ for(const zone of [...new Set(['UTC',...zones])])zoneGroup.append(new Option(zone.replaceAll('_',' '),zone));
+ select.append(zoneGroup);
+}
+el('origin').value='YYZ';el('destination').value='HND';el('family').value='same';
+function point(value){return byCode.get(value)||{code:'TZ',name:value.split('/').pop().replaceAll('_',' '),zone:value};}
+function setText(id,value){el(id).textContent=value;}
+let foldKey='',landingText='';
+function markDirty(){
+ landingText='';el('changeNote').hidden=false;el('results').hidden=true;el('error').hidden=true;el('copyStatus').textContent='';el('copyText').hidden=true;
+ const current=[el('origin').value,el('date').value,el('time').value].join('/');
+ if(foldKey!==current){foldKey='';el('foldBox').hidden=true;}
+}
+form.addEventListener('input',markDirty);
+form.addEventListener('invalid',e=>{const box=e.target.closest('details');if(box)box.open=true;markDirty();},true);
+function calculate(announce){
+ const from=point(el('origin').value),to=point(el('destination').value),family=el('family').value==='same'?from:point(el('family').value);
+ const date=el('date').value,time=el('time').value,key=[el('origin').value,date,time].join('/');
+ try{
+  const flight=Number(el('hours').value)*60+Number(el('minutes').value);
+  if(flight<=0||flight>10080)throw Error('Enter a flight duration between one minute and seven days.');
+  const departures=candidates(date,time,from.zone);
+  if(!departures.length)throw Error('The departure clock skips this local time. Check the time on your ticket.');
+  if(departures.length>1&&foldKey!==key){
+   const choose=el('foldChoice');choose.replaceChildren(new Option('Choose the time on your ticket',''));
+   departures.forEach((ms,i)=>choose.add(new Option((i?'Later':'Earlier')+' occurrence · '+offsetText(ms,from.zone),String(ms))));
+   el('foldBox').hidden=false;foldKey=key;
+  }
+  if(departures.length>1&&!el('foldChoice').value)throw Error('Select which occurrence of the repeated departure time appears on your ticket.');
+  const depart=departures.length>1?Number(el('foldChoice').value):departures[0];
+  if(!departures.includes(depart))throw Error('Choose the matching departure occurrence again.');
+  const arrive=depart+flight*minute;
+  const call=firstCall(arrive+Number(el('buffer').value)*minute,family.zone,minutesOfDay(el('wake').value),minutesOfDay(el('sleep').value));
+  const labels={duration:Math.floor(flight/60)+' h '+(flight%60?flight%60+' min ':'')+'in transit',fromCode:from.code,toCode:to.code,arrTitle:'Landing in '+to.name,arrTime:shortTime(arrive,to),arrDate:formatted(arrive,to.zone,longDate),dayLabel:textDay(dayChange(depart,from.zone,arrive,to.zone)),homeTitle:'At departure · '+from.name,homeTime:shortTime(arrive,from),homeDate:formatted(arrive,from.zone,dateFmt),familyTitle:'With family · '+family.name,familyTime:shortTime(arrive,family),familyDate:formatted(arrive,family.zone,dateFmt),callText:localStamp(call,family)+' · '+localStamp(call,to)+'.'};
+  Object.entries(labels).forEach(([id,value])=>setText(id,value));
+  landingText='I’m due to land '+localStamp(arrive,to)+'. That’s '+localStamp(arrive,family)+' for you. My first planned call is '+localStamp(call,family)+' your time.';
+  el('results').hidden=false;el('changeNote').hidden=true;el('error').hidden=true;
+  el('card').classList.remove('updated');requestAnimationFrame(()=>el('card').classList.add('updated'));
+  if(announce)setText('announce','Landing card updated. '+landingText);
+ }catch(error){
+  landingText='';el('results').hidden=true;el('changeNote').hidden=true;el('error').hidden=false;setText('error',error.message);
+  if(!el('foldBox').hidden&&!el('foldChoice').value)el('foldChoice').focus();
+ }
+}
+form.addEventListener('submit',e=>{e.preventDefault();calculate(true)});
+el('copy').addEventListener('click',async()=>{
+ if(!landingText)return;
+ try{await navigator.clipboard.writeText(landingText);setText('copyStatus','Copied.');}
+ catch{const field=el('copyText');field.hidden=false;field.value=landingText;field.focus();field.select();setText('copyStatus','Select and copy the text below.');}
+});
+calculate(false);
+</script></body></html>
