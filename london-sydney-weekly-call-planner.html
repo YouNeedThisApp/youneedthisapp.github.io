@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>London–Sydney Weekly Call Planner | 2027 Clock Changes</title>
+<meta name="description" content="Keep a weekly call at the same local time in London or Sydney. See every 2027 clock shift, then copy the schedule or export it to your calendar free.">
+<link rel="canonical" href="https://youneedthisapp.github.io/london-sydney-weekly-call-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="London–Sydney Weekly Call Planner">
+<meta property="og:description" content="One fixed slot. Two sets of clocks. Plan the weeks that change before somebody misses the call.">
+<meta property="og:url" content="https://youneedthisapp.github.io/london-sydney-weekly-call-planner.html">
+<meta name="apple-itunes-app" content="app-id=6830901901">
+<meta name="theme-color" content="#152b2a">
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#f7f5eb;background:#152b2a;--paper:#fbf8e9;--mint:#c5f18f;--ink:#172a29;--quiet:#bdd3c7;--orange:#ffd5aa;color-scheme:dark}*{box-sizing:border-box}body{margin:0}a{color:inherit}main,header,footer{width:min(1100px,calc(100% - 2rem));margin-inline:auto}header{padding:1.4rem 0;border-bottom:1px solid #66837b;font-weight:700}header a{text-decoration:none}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:clamp(2rem,7vw,5rem) 0 2.2rem}.tag{color:var(--mint);letter-spacing:.13em;font-size:.76rem;font-weight:800;text-transform:uppercase}h1,h2{letter-spacing:-.04em;line-height:1.03;margin:.5rem 0 .9rem}h1{font-size:clamp(2.65rem,7vw,5.6rem);max-width:13ch}h2{font-size:clamp(1.65rem,4vw,2.7rem)}p{margin:.6rem 0 1rem}.intro{color:var(--quiet);max-width:48ch;font-size:1.14rem}.clocks{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:1.6rem .65rem;border:1px solid #6d9e87;border-radius:1.3rem;background:radial-gradient(ellipse at 25% 0%,#517461,#294742 62%)}.city{text-align:center;min-width:0}.dial{position:relative;width:min(120px,100%);aspect-ratio:1;border:2px solid currentColor;border-radius:50%;margin:0 auto .6rem;background:repeating-conic-gradient(from 0deg,#ffffff2b 0deg 1deg,transparent 1deg 30deg);color:var(--mint);box-shadow:inset 0 0 0 6px #294742}.city:nth-child(2) .dial{color:var(--orange)}.dial::after,.dial::before{content:"";position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;background:currentColor;border-radius:8px;transform-origin:bottom;transform:rotate(var(--hour));height:24%;transition:transform .35s}.dial::after{height:34%;transform:rotate(var(--minute));opacity:.7}.clock-time{font-size:clamp(1.7rem,5vw,3rem);font-variant-numeric:tabular-nums;font-weight:800;line-height:1.1}.city-name{display:block;color:var(--quiet);font-size:.85rem}.sheet{color:var(--ink);background:var(--paper);border-radius:1.3rem;padding:clamp(1rem,4vw,2rem);color-scheme:light}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}.fields label{display:block;font-size:.88rem;font-weight:750}input,select{font:inherit;color:inherit;background:white;border:1px solid #728a82;border-radius:.55rem;min-height:46px;padding:.44rem .57rem;width:100%;min-width:0;margin-top:.25rem}button,.store{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-weight:780;border:1px solid #728a82;border-radius:.6rem;background:transparent;color:inherit;padding:.48rem .8rem;cursor:pointer;text-decoration:none}button.primary,.store{background:var(--mint);color:var(--ink);border-color:transparent}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #987323;outline-offset:3px}.actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:1rem}.status{min-height:1.5em;font-size:.92rem}.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;font-size:.94rem}caption{text-align:left;font-weight:800;margin:.25rem 0}td,th{padding:.65rem .42rem;border-bottom:1px solid #a8b7ad;vertical-align:top}tr.shift{background:#f9eac9}.next{margin:1.5rem 0 2.3rem;border:1px solid #6d9e87;border-radius:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}.next p{color:var(--quiet);margin:0}.next strong{display:block;font-size:1.18rem}.next div:last-child{display:flex;gap:.6rem;flex-wrap:wrap}.minor-link{align-self:center}.explain{max-width:75ch;padding:1rem 0}.explain p{color:var(--quiet)}footer{padding:1.2rem 0 2.5rem;border-top:1px solid #66837b;color:var(--quiet);font-size:.88rem}@media(max-width:740px){.hero{grid-template-columns:1fr}.clocks{max-width:420px}.fields{grid-template-columns:1fr 1fr}.next{align-items:flex-start;flex-direction:column}}@media(max-width:380px){main,header,footer{width:calc(100% - 1.2rem)}td,th{font-size:.82rem;padding:.5rem .25rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="/">Honest Little Apps</a></header>
+<main>
+<section class="hero"><div><p class="tag">Family call planner · Free</p><h1>One weekly call. Two sets of clocks.</h1><p class="intro">Keep the call at the same local time in London or Sydney. See exactly when it moves for the other city, then send everyone the dates in one go.</p></div>
+<div class="clocks" aria-label="First scheduled call"><div class="city"><div aria-hidden="true" class="dial" id="londonDial" style="--hour:270deg;--minute:0deg"></div><span class="clock-time" id="londonClock">09:00</span><span class="city-name">London</span></div><div class="city"><div aria-hidden="true" class="dial" id="sydneyDial" style="--hour:240deg;--minute:0deg"></div><span class="clock-time" id="sydneyClock">20:00</span><span class="city-name">Sydney</span></div></div></section>
+<section class="sheet" aria-labelledby="planner-title"><h2 id="planner-title">London–Sydney weekly call planner</h2><p>Pick which city keeps its time. The example starts just before the two spring 2027 clock changes.</p>
+<form id="planner">
+<div class="fields"><label>Keep fixed in<select id="fixed"><option value="london">London</option><option value="sydney">Sydney</option></select></label><label>First call date<input id="start" type="date" value="2027-03-21" min="2020-01-01" max="2099-12-31" required></label><label>Local time<input id="clock" type="time" value="09:00" required></label><label>Weekly calls<select id="weeks"><option>4</option><option selected>8</option><option>12</option><option>26</option></select></label></div>
+<div class="actions"><button class="primary" type="submit">Build schedule</button><button id="copy" type="button">Copy dates and times</button><button id="export" type="button">Download calendar (.ics)</button></div>
+</form><p class="status" id="status" role="status"></p>
+<div class="tablebox"><table><caption>Weekly call times in each city · 24-hour clock</caption><thead><tr><th scope="col">Week</th><th scope="col">London</th><th scope="col">Sydney</th><th scope="col">Clock notes</th></tr></thead><tbody id="rows"><tr><th scope="row">1</th><td>Sun 21 Mar, 09:00</td><td>Sun 21 Mar, 20:00</td><td>Sydney +11 h</td></tr><tr class="shift"><th scope="row">2</th><td>Sun 28 Mar, 09:00</td><td>Sun 28 Mar, 19:00</td><td>Sydney +10 h</td></tr><tr class="shift"><th scope="row">3</th><td>Sun 4 Apr, 09:00</td><td>Sun 4 Apr, 18:00</td><td>Sydney +9 h</td></tr></tbody></table></div><noscript>Turn on JavaScript to build your own schedule. The table shows the spring 2027 example.</noscript>
+</section>
+<aside class="next" aria-label="Blip on iPhone"><div><strong>Need to find a time that works for the whole family?</strong><p>Blip helps you line up availability across time zones on iPhone.</p></div><div><a class="store" href="https://apps.apple.com/us/app/apple-store/id6830901901?pt=129123876&amp;ct=blip-lon-syd-us&amp;mt=8" data-apple>Get Blip for iPhone</a><a class="minor-link" href="https://apps.apple.com/ca/app/apple-store/id6830901901?pt=129123876&amp;ct=blip-lon-syd-ca&amp;mt=8" data-apple>Canada App Store</a></div></aside>
+<section class="explain"><h2>Why the call moves twice</h2><p>In 2027, London clocks go forward on March 28 and back on October 31. Sydney clocks go back on April 4 and forward on October 3. Since those dates differ, Sydney is 9, 10 or 11 hours ahead of London during the year.</p><p>For example, a Sunday 09:00 London call is 20:00 in Sydney on March 21, 19:00 on March 28 and 18:00 on April 4. If you start from Sydney and select a time near midnight, London may be on the previous date. Each row includes the local day for both cities.</p><p>When clocks repeat a local time, the planner uses the earlier occurrence and marks the row. If the selected time falls inside a clock jump, the row is flagged and skipped in the calendar. Calendar events are 30 minutes each. Your inputs stay in this browser.</p><p><a href="https://www.gov.uk/when-do-the-clocks-change">UK clock changes</a> · <a href="https://www.nsw.gov.au/about-nsw/daylight-saving">NSW daylight saving dates</a></p></section>
+</main><footer><a href="/#directory">Explore Honest Little Apps</a></footer>
+<script>
+'use strict';
+const day = 86400000;
+const $ = id => document.getElementById(id);
+const zones = { london: 'Europe/London', sydney: 'Australia/Sydney' };
+const make = options => Object.fromEntries(Object.entries(zones).map(([key, timeZone]) => [key, new Intl.DateTimeFormat('en-GB', { ...options, timeZone })]));
+const parts = make({year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const dates = make({weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const times = make({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const wallOf = (zone, instant) => {
+  const p = Object.fromEntries(parts[zone].formatToParts(instant).map(({type,value}) => [type, +value]));
+  return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);
+};
+function resolve(zone, wall) {
+  const offsets = new Set([-2,-1,0,1,2].map(delta => {
+    const sample = wall + delta * day;
+    return wallOf(zone, sample) - sample;
+  }));
+  return Array.from(offsets, offset => wall - offset).filter(candidate => wallOf(zone,candidate) === wall).sort((a,b) => a-b);
+}
+let calls = [];
+function showClock(zone, instant) {
+  const time = times[zone].format(instant);
+  const [hours,minutes] = time.split(':').map(Number);
+  $(zone+'Clock').textContent = time;
+  $(zone+'Dial').style.setProperty('--hour',(hours%12*30 + minutes/2)+'deg');
+  $(zone+'Dial').style.setProperty('--minute',minutes*6+'deg');
+}
+function build() {
+  const anchor = $('fixed').value;
+  const first = Date.parse($('start').value+'T'+$('clock').value+':00Z');
+  if (!Number.isFinite(first)) return;
+  const count = +$('weeks').value;
+  const body = $('rows');
+  body.replaceChildren();
+  calls = [];
+  let previousGap;
+  let changes = 0;
+  let skipped = 0;
+  for (let week = 0; week < count; week += 1) {
+    const wall = first + week * 7 * day;
+    const choices = resolve(anchor,wall);
+    const row = body.insertRow();
+    const head = document.createElement('th');
+    head.scope = 'row';
+    head.textContent = week + 1;
+    row.append(head);
+    if (!choices.length) {
+      const cell = row.insertCell();
+      cell.colSpan = 3;
+      cell.textContent = new Date(wall).toISOString().slice(0,10) + ' · Time skipped in ' + (anchor === 'london' ? 'London' : 'Sydney') + ' when the clock moves forward.';
+      row.className = 'shift';
+      skipped += 1;
+      continue;
+    }
+    const instant = choices[0];
+    const london = dates.london.format(instant) + ' · ' + times.london.format(instant);
+    const sydney = dates.sydney.format(instant) + ' · ' + times.sydney.format(instant);
+    const gap = (wallOf('sydney',instant)-wallOf('london',instant))/3600000;
+    const changed = previousGap !== undefined && gap !== previousGap;
+    const note = 'Sydney +' + gap + ' h' + (changed ? ' · ' + 'Time moves this week' : '') + (choices.length > 1 ? ' · Earlier local time used' : '');
+    [london,sydney,note].forEach(text => row.insertCell().textContent = text);
+    if (changed) changes += 1;
+    if (changed || choices.length > 1) row.className = 'shift';
+    previousGap = gap;
+    calls.push({instant,london,sydney,note});
+  }
+  $('copy').disabled = $('export').disabled = !calls.length;
+  $('status').textContent = calls.length + ' scheduled · ' + changes + ' time difference change' + (changes === 1 ? '' : 's') + (skipped ? ' · '+skipped+' skipped' : '');
+  const firstCall = calls[0];
+  if (firstCall) Object.keys(zones).forEach(zone => showClock(zone, firstCall.instant));
+}
+$('planner').addEventListener('submit', event => {event.preventDefault();build();});
+$('copy').addEventListener('click', async () => {
+  const text = calls.map(call => 'London '+call.london+' / Sydney '+call.sydney).join('\n');
+  try { await navigator.clipboard.writeText(text); $('status').textContent = 'Schedule copied.'; }
+  catch { $('status').textContent = 'Clipboard unavailable. You can select and copy the table or download the calendar.'; }
+});
+$('export').addEventListener('click', () => {
+  const stamp = value => new Date(value).toISOString().replace(/[-:]/g,'').replace('.000','');
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','PRODID:-//Honest Little Apps//Weekly Call Planner//EN'];
+  const created = stamp(Date.now());
+  for (const {instant} of calls) lines.push('BEGIN:VEVENT','UID:'+stamp(instant)+'-london-sydney@youneedthisapp.github.io','DTSTAMP:'+created,'DTSTART:'+stamp(instant),'DTEND:'+stamp(instant+1800000),'SUMMARY:London-Sydney call','END:VEVENT');
+  lines.push('END:VCALENDAR','');
+  const url = URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'london-sydney-weekly-calls.ics';
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+const channel = new URLSearchParams(location.search).get('via');
+if (['blog','directory','social','friend'].includes(channel)) for (const el of document.querySelectorAll('[data-apple]')) {
+  const link = new URL(el.href);
+  link.searchParams.set('ct',link.searchParams.get('ct')+'-'+channel);
+  el.href = link;
+}
+build();
+</script>
+</body>
+</html>
